@@ -6,7 +6,7 @@
 | **Tarjeta Kanban** | `KB-002` |
 | **Título** | Contratos declarativos de ingesta, validación de fuentes reales y fusión multi-fuente |
 | **Time-box** | `2–3 días` |
-| **Estado** | `Ready` |
+| **Estado** | `En Investigación` |
 | **ADRs que desbloquea** | `ADR-002` |
 
 ---

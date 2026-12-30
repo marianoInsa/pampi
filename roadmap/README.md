@@ -77,7 +77,7 @@ flowchart LR
 
 ## Cómo Arrancar Hoy
 
-1. Abrir [tablero-kanban.md](tablero-kanban.md) y verificar los ítems en `Ready / Refinado`.
-2. Mover **`KB-001` (`SPIKE-01`)** y **`KB-007` (`SPIKE-07`)** a `En Investigación (Spikes)` (respetando `WIP = 2`).
-3. Delegar a `architect-researcher` y `cartography-ux-specialist` usando el contrato de [.agents/README.md](../.agents/README.md), registrar hallazgos y emitir borradores de `ADR-001`, `ADR-007` y `ADR-008` + cierre de `DP-*` bloqueantes.
-4. Completar el resto de los spikes hasta superar el **Gate Arquitectónico** antes de crear código de producción en `Fase 1`.
+1. Abrir [tablero-kanban.md](tablero-kanban.md) y verificar los ítems en `En Investigación (Spikes)`.
+2. Ejecutar la Oleada 2 con **`KB-002` (`SPIKE-02`)** y **`KB-003` (`SPIKE-03`)** en `En Investigación (Spikes)` (`WIP = 2/2`).
+3. Delegar a `architect-researcher` usando el contrato de [.agents/README.md](../.agents/README.md); registrar hallazgos y emitir borradores de `ADR-002` y `ADR-003` con PoCs verificables.
+4. Completar las Oleadas 3 y 4 hasta superar el **Gate Arquitectónico** antes de crear código de producción en `Fase 1`.

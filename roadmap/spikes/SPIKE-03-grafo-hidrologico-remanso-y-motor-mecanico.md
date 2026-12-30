@@ -6,7 +6,7 @@
 | **Tarjeta Kanban** | `KB-003` |
 | **Título** | Modelado del Grafo Hidrológico Maestro, efecto remanso y preprocesamiento mecánico |
 | **Time-box** | `2 días` |
-| **Estado** | `Ready` |
+| **Estado** | `En Investigación` |
 | **ADRs que desbloquea** | `ADR-003` |
 
 ---
