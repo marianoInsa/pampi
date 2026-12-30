@@ -10,9 +10,9 @@
 | Columna | WIP Actual | WIP Máximo | Estado |
 | --- | ---: | ---: | --- |
 | **Ready / Refinado** | 0 | 4 | Disponible |
-| **En Investigación (Spikes)** | 2 | 2 | Ocupado (`KB-002`, `KB-003`) |
+| **En Investigación (Spikes)** | 0 | 2 | Disponible |
 | **En Progreso** | 0 | 2 | Disponible (bloqueado hasta Gate Arquitectónico para Fase 1+) |
-| **En Revisión / QA** | 0 | 2 | Disponible |
+| **En Revisión / QA** | 2 | 2 | Ocupado (`KB-002`, `KB-003`; pendiente HITL) |
 | **Bloqueado** | 0 | Alerta >48h | Limpio |
 | **Hecho (Done)** | 2 | — | `KB-001`, `KB-007` |
 
@@ -26,12 +26,11 @@
 
 ---
 
-## En Investigación (Spikes) (WIP: 2/2)
+## En Investigación (Spikes) (WIP: 0/2)
 
 | ID | Título | Fase | Clase | Referencia |
 | --- | --- | --- | --- | --- |
-| **KB-002** | Ejecutar `SPIKE-02`: Contratos declarativos, fuentes reales, orquestación y fusión | Fase 0 | `Spike` | [SPIKE-02](spikes/SPIKE-02-contratos-ingesta-fuentes-y-fusion-consenso.md) |
-| **KB-003** | Ejecutar `SPIKE-03`: Grafo Hidrológico Maestro, remanso y motor mecánico | Fase 0 | `Spike` | [SPIKE-03](spikes/SPIKE-03-grafo-hidrologico-remanso-y-motor-mecanico.md) |
+| — | *(Vacío)* | — | — | — |
 
 ---
 
@@ -43,11 +42,12 @@
 
 ---
 
-## En Revisión / QA (WIP: 0/2)
+## En Revisión / QA (WIP: 2/2)
 
 | ID | Título | Fase | Clase | Referencia |
 | --- | --- | --- | --- | --- |
-| — | *(Vacío)* | — | — | — |
+| **KB-002** | Ejecutar `SPIKE-02`: Contratos declarativos, fuentes reales, orquestación y fusión | Fase 0 | `Spike` | [SPIKE-02](spikes/SPIKE-02-contratos-ingesta-fuentes-y-fusion-consenso.md), [ADR-002](adrs/ADR-002-contratos-ingesta-orquestacion-y-fusion.md) |
+| **KB-003** | Ejecutar `SPIKE-03`: Grafo Hidrológico Maestro, remanso y motor mecánico | Fase 0 | `Spike` | [SPIKE-03](spikes/SPIKE-03-grafo-hidrologico-remanso-y-motor-mecanico.md), [ADR-003](adrs/ADR-003-grafo-hidrologico-en-memoria-motor-mecanico-y-remanso.md) |
 
 ---
 
