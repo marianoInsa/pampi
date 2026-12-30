@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "architect-researcher": {
+      "description": "Investiga Spikes técnicos (SPIKE-01..06), contrasta STACK_EXPLORATORIO.md frente a alternativas, modela austeridad operativa y redacta borradores ADR-001..006.",
+      "mode": "subagent",
+      "system": "{file:./.agents/agents/architect-researcher.md}",
+      "permissions": [
+        { "action": "shell", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "cartography-ux-specialist": {
+      "description": "Investiga SPIKE-07, diseña UX cartográfica multinivel, paletas accesibles (daltonismo), comunicación de incertidumbre/confianza y cierra DP-* de UX.",
+      "mode": "subagent",
+      "system": "{file:./.agents/agents/cartography-ux-specialist.md}",
+      "permissions": [
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "data-ingestion-engineer": {
+      "description": "Implementa contratos declarativos, conectores desacoplados, Capa Bronce inmutable y Capa Plata (armonización temporal/vertical, QC y fusión por consenso) (post-Gate).",
+      "mode": "subagent",
+      "system": "{file:./.agents/agents/data-ingestion-engineer.md}"
+    },
+    "hydrology-gis-engineer": {
+      "description": "Implementa el Grafo Hidrológico Maestro (aguas arriba, drenaje local y remanso), alineación temporal, indicadores mecánicos, catálogo 2D SAR y Capa Oro (post-Gate).",
+      "mode": "subagent",
+      "system": "{file:./.agents/agents/hydrology-gis-engineer.md}"
+    },
+    "ml-forecasting-engineer": {
+      "description": "Implementa inferencia 1D bajo demanda (corto plazo con bandas y calibrador mediano/largo plazo), caché por unidad hidrológica, explicabilidad causal y backtesting (post-Gate).",
+      "mode": "subagent",
+      "system": "{file:./.agents/agents/ml-forecasting-engineer.md}"
+    },
+    "frontend-gis-engineer": {
+      "description": "Implementa el mapa interactivo progresivo, capas temáticas, inspección de estaciones, timelines, sliders de crecida/escenarios, exportación trazable e i18n (post-Gate).",
+      "mode": "subagent",
+      "system": "{file:./.agents/agents/frontend-gis-engineer.md}"
+    },
+    "qa-validation-engineer": {
+      "description": "Diseña y ejecuta pruebas de contrato, idempotencia, property-based testing hidrológico, pruebas anti-fuga temporal (RNF-11), backtesting y verificación CE-01..04.",
+      "mode": "subagent",
+      "system": "{file:./.agents/agents/qa-validation-engineer.md}"
+    },
+    "security-governance-auditor": {
+      "description": "Auditoría adversarial de solo lectura: cumplimiento de licencias/atribución (RNF-18), privacidad sin PII, aislamiento de fallas, secretos/OPSEC, anti-fuga y rigor científico.",
+      "mode": "subagent",
+      "system": "{file:./.agents/agents/security-governance-auditor.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "ask" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# Secretos y configuración local sensible
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+
+# Datos locales pesados y artefactos geoespaciales / ML
+data/bronze/
+data/silver/
+data/gold/
+*.parquet
+*.geoparquet
+*.tif
+*.tiff
+*.nc
+*.zarr/
+*.gpkg
+*.pmtiles
+*.mbtiles
+*.onnx
+*.pkl
+*.log
+*.jsonl
+
+# Entornos y cachés (preventivo)
+.venv/
+__pycache__/
+node_modules/
+dist/
+target/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Temporales de editores y sistema operativo
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
