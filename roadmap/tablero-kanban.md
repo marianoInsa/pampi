@@ -12,9 +12,9 @@
 | **Ready / Refinado** | 0 | 4 | Disponible |
 | **En Investigación (Spikes)** | 0 | 2 | Disponible |
 | **En Progreso** | 0 | 2 | Disponible (bloqueado hasta Gate Arquitectónico para Fase 1+) |
-| **En Revisión / QA** | 2 | 2 | Ocupado (`KB-002`, `KB-003`; pendiente HITL) |
+| **En Revisión / QA** | 0 | 2 | Disponible |
 | **Bloqueado** | 0 | Alerta >48h | Limpio |
-| **Hecho (Done)** | 2 | — | `KB-001`, `KB-007` |
+| **Hecho (Done)** | 4 | — | `KB-001`, `KB-002`, `KB-003`, `KB-007` |
 
 ---
 
@@ -42,12 +42,11 @@
 
 ---
 
-## En Revisión / QA (WIP: 2/2)
+## En Revisión / QA (WIP: 0/2)
 
 | ID | Título | Fase | Clase | Referencia |
 | --- | --- | --- | --- | --- |
-| **KB-002** | Ejecutar `SPIKE-02`: Contratos declarativos, fuentes reales, orquestación y fusión | Fase 0 | `Spike` | [SPIKE-02](spikes/SPIKE-02-contratos-ingesta-fuentes-y-fusion-consenso.md), [ADR-002](adrs/ADR-002-contratos-ingesta-orquestacion-y-fusion.md) |
-| **KB-003** | Ejecutar `SPIKE-03`: Grafo Hidrológico Maestro, remanso y motor mecánico | Fase 0 | `Spike` | [SPIKE-03](spikes/SPIKE-03-grafo-hidrologico-remanso-y-motor-mecanico.md), [ADR-003](adrs/ADR-003-grafo-hidrologico-en-memoria-motor-mecanico-y-remanso.md) |
+| — | *(Vacío)* | — | — | — |
 
 ---
 
@@ -64,6 +63,8 @@
 | ID | Título | Fase | Fecha Cierre | Referencia |
 | --- | --- | --- | --- | --- |
 | **KB-001** | Ejecutar `SPIKE-01`: Arquitectura Medallón, almacenamiento columnar/raster y austeridad | Fase 0 | `2026-12-30` | [SPIKE-01](spikes/SPIKE-01-arquitectura-medallon-storage-y-austeridad.md) (`ADR-001` Aprobado) |
+| **KB-002** | Ejecutar `SPIKE-02`: Contratos declarativos, fuentes reales, orquestación y fusión | Fase 0 | `2026-12-31` | [SPIKE-02](spikes/SPIKE-02-contratos-ingesta-fuentes-y-fusion-consenso.md) (`ADR-002` Aprobado) |
+| **KB-003** | Ejecutar `SPIKE-03`: Grafo Hidrológico Maestro, remanso y motor mecánico | Fase 0 | `2026-12-31` | [SPIKE-03](spikes/SPIKE-03-grafo-hidrologico-remanso-y-motor-mecanico.md) (`ADR-003` Aprobado) |
 | **KB-007** | Ejecutar `SPIKE-07`: UX cartográfica multinivel, rigor científico y cierre `DP-*` | Fase 0 | `2026-12-30` | [SPIKE-07](spikes/SPIKE-07-ux-cartografica-honestidad-cientifica-y-cierre-dp.md) (`ADR-007`, `ADR-008` Aprobados) |
 
 ---

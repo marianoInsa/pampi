@@ -6,7 +6,7 @@
 | **Tarjeta Kanban** | `KB-002` |
 | **Título** | Contratos declarativos de ingesta, validación de fuentes reales y fusión multi-fuente |
 | **Time-box** | `2–3 días` |
-| **Estado** | `En Revisión / QA` (QA aprobado; auditoría `NO BLOQUEA` con riesgos residuales; pendiente aprobación HITL) |
+| **Estado** | `Cerrado` (QA aprobado; auditoría `NO BLOQUEA`; aprobación HITL 2026-12-31) |
 | **ADRs que desbloquea** | `ADR-002` |
 
 ---
@@ -146,4 +146,4 @@
 - [x] Tabla ponderada completada.
 - [x] PoC mínima ejecutada y resultados registrados (ajustes finales de riesgos; evidencia en `/tmp/opencode/spike-02/evidence.json`).
 - [x] Borrador de `ADR-002` redactado usando la [plantilla de ADR](../plantillas/plantilla-adr.md): [ADR-002](../adrs/ADR-002-contratos-ingesta-orquestacion-y-fusion.md).
-- [ ] Revisión de `security-governance-auditor` y aprobación humana registrada. **(Auditoría completada: `NO BLOQUEA` con riesgos residuales; QA `APROBADO`; pendiente aprobación HITL del `ADR-002`. No mover a `Hecho`.)**
+- [x] Revisión de `security-governance-auditor` y aprobación humana registrada. **(Auditoría completada: `NO BLOQUEA` con riesgos residuales; QA `APROBADO`; HITL aprobó `ADR-002` el 2026-12-31.)**

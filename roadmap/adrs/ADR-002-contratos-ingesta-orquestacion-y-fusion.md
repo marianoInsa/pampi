@@ -4,11 +4,11 @@
 | --- | --- |
 | **ID** | `ADR-002` |
 | **Fecha** | `2026-12-30` |
-| **Estado** | `Borrador` (QA aprobado; auditoría `NO BLOQUEA` con riesgos residuales; pendiente aprobación HITL) |
+| **Estado** | `Aprobado` |
 | **Spike origen** | `SPIKE-02` (`KB-002`) |
-| **Aprobado por** | `Pendiente (HITL)` |
+| **Aprobado por** | `Propietario Humano (HITL) — 2026-12-31` |
 
-> **Borrador no aprobado.** No compromete el stack definitivo ni habilita código de producción hasta superar el Gate Arquitectónico (`ADR-001..008`). QA emitió `APROBADO` y `security-governance-auditor` emitió `NO BLOQUEA` con riesgos residuales documentados; resta la aprobación del propietario humano. Esta versión incorpora: selección canónica *as-of* con historial append-only, propagación completa de licencia/atribución en fusión/exportación, gate `license_verified`, validación `issue_time_source` en `BaseRecord`, vigencia nullable y ambos umbrales PNA, INA en estado pendiente/condicional, header estricto SMN y skip de conectores deshabilitados.
+> **Aprobado por el propietario humano el 2026-12-31.** No habilita código de producción hasta superar el Gate Arquitectónico completo (`ADR-001..008`). QA emitió `APROBADO` y `security-governance-auditor` emitió `NO BLOQUEA` con riesgos residuales documentados. Esta versión incorpora: selección canónica *as-of* con historial append-only, propagación completa de licencia/atribución en fusión/exportación, gate `license_verified`, validación `issue_time_source` en `BaseRecord`, vigencia nullable y ambos umbrales PNA, INA en estado pendiente/condicional, header estricto SMN y skip de conectores deshabilitados.
 
 ---
 

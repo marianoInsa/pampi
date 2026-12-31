@@ -4,9 +4,11 @@
 | --- | --- |
 | **ID** | `ADR-003` |
 | **Fecha** | `2026-12-30` |
-| **Estado** | `Borrador` (QA aprobado; auditoría `NO BLOQUEA` con mejoras; pendiente aprobación HITL) |
+| **Estado** | `Aprobado` |
 | **Spike origen** | `SPIKE-03` (`KB-003`) |
-| **Aprobado por** | `Pendiente (HITL)` |
+| **Aprobado por** | `Propietario Humano (HITL) — 2026-12-31` |
+
+> **Aprobado por el propietario humano el 2026-12-31.** No habilita código de producción hasta superar el Gate Arquitectónico completo (`ADR-001..008`). QA emitió `APROBADO` y `security-governance-auditor` emitió `NO BLOQUEA` con mejoras documentadas; el reemplazo de `HydroRIVERS v10` por una fuente compatible sigue condicionado antes de Fase 2.
 
 ---
 

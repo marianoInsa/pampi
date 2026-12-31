@@ -6,7 +6,7 @@
 | **Tarjeta Kanban** | `KB-003` |
 | **Título** | Modelado del Grafo Hidrológico Maestro, efecto remanso y preprocesamiento mecánico |
 | **Time-box** | `2 días` |
-| **Estado** | `En Revisión / QA` (QA aprobado; auditoría `NO BLOQUEA` con mejoras; pendiente aprobación HITL) |
+| **Estado** | `Cerrado` (QA aprobado; auditoría `NO BLOQUEA`; aprobación HITL 2026-12-31) |
 | **ADRs que desbloquea** | `ADR-003` |
 
 ---
@@ -140,4 +140,4 @@
 - [x] Tabla ponderada completada.
 - [x] PoC mínima ejecutada y resultados registrados (con limitación de licencia del insumo y reemplazo pendiente).
 - [x] Borrador de `ADR-003` redactado usando la [plantilla de ADR](../plantillas/plantilla-adr.md): [ADR-003](../adrs/ADR-003-grafo-hidrologico-en-memoria-motor-mecanico-y-remanso.md).
-- [ ] Revisión y aprobación humana registrada antes de mover a `Hecho`. *(QA `APROBADO`; auditoría `NO BLOQUEA` con mejoras; pendiente HITL; ADR en `Borrador`; no mover la tarjeta a `Hecho`.)*
+- [x] Revisión y aprobación humana registrada antes de mover a `Hecho`. *(QA `APROBADO`; auditoría `NO BLOQUEA` con mejoras; HITL aprobó `ADR-003` el 2026-12-31.)*

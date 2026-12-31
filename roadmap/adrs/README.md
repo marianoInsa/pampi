@@ -5,8 +5,8 @@ Los *Architecture Decision Records* se redactan al concluir cada Spike de `Fase 
 | ID | Título tentativo | Spike Origen | Estado |
 | --- | --- | --- | --- |
 | [`ADR-001`](ADR-001-arquitectura-medallon-storage-y-contenedores.md) | Arquitectura de datos Medallón, formatos y contenedores austero | [SPIKE-01](../spikes/SPIKE-01-arquitectura-medallon-storage-y-austeridad.md) | `Aprobado` |
-| [`ADR-002`](ADR-002-contratos-ingesta-orquestacion-y-fusion.md) | Contratos declarativos de ingesta, orquestación y algoritmo de fusión multi-fuente | [SPIKE-02](../spikes/SPIKE-02-contratos-ingesta-fuentes-y-fusion-consenso.md) | `Borrador (pendiente HITL)` |
-| [`ADR-003`](ADR-003-grafo-hidrologico-en-memoria-motor-mecanico-y-remanso.md) | Grafo Hidrológico Maestro, modelado de remanso y preprocesamiento mecánico | [SPIKE-03](../spikes/SPIKE-03-grafo-hidrologico-remanso-y-motor-mecanico.md) | `Borrador (pendiente HITL)` |
+| [`ADR-002`](ADR-002-contratos-ingesta-orquestacion-y-fusion.md) | Contratos declarativos de ingesta, orquestación y algoritmo de fusión multi-fuente | [SPIKE-02](../spikes/SPIKE-02-contratos-ingesta-fuentes-y-fusion-consenso.md) | `Aprobado` |
+| [`ADR-003`](ADR-003-grafo-hidrologico-en-memoria-motor-mecanico-y-remanso.md) | Grafo Hidrológico Maestro, modelado de remanso y preprocesamiento mecánico | [SPIKE-03](../spikes/SPIKE-03-grafo-hidrologico-remanso-y-motor-mecanico.md) | `Aprobado` |
 | `ADR-004` | Catálogo topográfico 2D, equivalencia vertical y calibración con radar satelital | [SPIKE-04](../spikes/SPIKE-04-catalogo-topografico-2d-y-calibracion-radar.md) | `Pendiente (Fase 0)` |
 | `ADR-005` | Motor predictivo 1D bajo demanda, caché hidrológico, explicabilidad y anti-fuga | [SPIKE-05](../spikes/SPIKE-05-prediccion-bajo-demanda-cache-y-anti-fuga.md) | `Pendiente (Fase 0)` |
 | `ADR-006` | Entrega cartográfica progresiva, API backend, exportación trazable y observabilidad | [SPIKE-06](../spikes/SPIKE-06-cartografia-progresiva-api-export-y-observabilidad.md) | `Pendiente (Fase 0)` |
