@@ -78,6 +78,6 @@ flowchart LR
 ## Cómo Arrancar Hoy
 
 1. Abrir [tablero-kanban.md](tablero-kanban.md) y verificar los ítems en `En Investigación (Spikes)`.
-2. Ejecutar la Oleada 2 con **`KB-002` (`SPIKE-02`)** y **`KB-003` (`SPIKE-03`)** en `En Investigación (Spikes)` (`WIP = 2/2`).
-3. Delegar a `architect-researcher` usando el contrato de [.agents/README.md](../.agents/README.md); registrar hallazgos y emitir borradores de `ADR-002` y `ADR-003` con PoCs verificables.
-4. Completar las Oleadas 3 y 4 hasta superar el **Gate Arquitectónico** antes de crear código de producción en `Fase 1`.
+2. Ejecutar la **Oleada de Fuentes** con **`KB-043` (`SPIKE-08`)** y **`KB-044` (`SPIKE-09`)** en `En Investigación (Spikes)` (`WIP = 2/2`).
+3. Delegar a `architect-researcher` usando el contrato de [.agents/README.md](../.agents/README.md); verificar legalmente fuentes existentes, descubrir fuentes públicas adicionales y construir `docs/FUENTES_LISTA_BLANCA.md` / `docs/FUENTES_LISTA_NEGRA.md` con auditoría de `security-governance-auditor`.
+4. Completar las Oleadas 3 y 4 (`SPIKE-04..06`) hasta superar el **Gate Arquitectónico** antes de crear código de producción en `Fase 1`.

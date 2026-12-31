@@ -28,6 +28,8 @@
 | **KB-007** | Ejecutar `SPIKE-07`: UX cartográfica multinivel, rigor científico y cierre `DP-*` | `Spike` | [SPIKE-07](../spikes/SPIKE-07-ux-cartografica-honestidad-cientifica-y-cierre-dp.md) | Wireframes desktop/móvil, paletas daltonismo, cierre `DP-*` Pre-Gate y borradores `ADR-007..008`. |
 | **KB-008** | Aprobación formal de `ADR-001..008` y cierre del Gate Arquitectónico | `Calibración / QA` | [adrs/README.md](../adrs/README.md) | Los 8 ADRs en estado `Aprobado` por el propietario humano. |
 | **KB-009** | Definir política de licencias, atribución, privacidad sin PII y gobierno de datos (`RNF-18`) | `Licencias / Seguridad / Privacidad` | `RD-04`, `RNF-18`, `DP-003` | Política de licencias OSS, matriz de compatibilidad con fuentes y reglas de cero PII aprobadas. |
+| **KB-043** | Ejecutar `SPIKE-08`: Verificación legal y lista blanca de fuentes existentes | `Spike` | [SPIKE-08](../spikes/SPIKE-08-verificacion-legal-fuentes-existentes.md) | Fuentes existentes clasificadas con evidencia, medio de solicitud y listas blanca/negra; auditoría y HITL. |
+| **KB-044** | Ejecutar `SPIKE-09`: Descubrimiento de fuentes públicas adicionales | `Spike` | [SPIKE-09](../spikes/SPIKE-09-descubrimiento-fuentes-publicas-adicionales.md) | ≥~25 candidatas evaluadas, canal público de solicitud, propuestas blancas/negras y auditoría. |
 
 ---
 

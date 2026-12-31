@@ -35,8 +35,9 @@ flowchart TD
 ### Oleadas Recomendadas (respetando `WIP = 2` en `En Investigación`)
 1. **Oleada 1**: [SPIKE-01](SPIKE-01-arquitectura-medallon-storage-y-austeridad.md) + [SPIKE-07](SPIKE-07-ux-cartografica-honestidad-cientifica-y-cierre-dp.md) — fijan la base de almacenamiento/procesamiento austero y cierran la cuenca piloto y criterios UX/científicos (`DP-001`, `DP-003`, `DP-004`, `DP-014`).
 2. **Oleada 2**: [SPIKE-02](SPIKE-02-contratos-ingesta-fuentes-y-fusion-consenso.md) + [SPIKE-03](SPIKE-03-grafo-hidrologico-remanso-y-motor-mecanico.md) — validan contratos/conectores reales, licencias y el Grafo Hidrológico Maestro con remanso.
-3. **Oleada 3**: [SPIKE-04](SPIKE-04-catalogo-topografico-2d-y-calibracion-radar.md) + [SPIKE-05](SPIKE-05-prediccion-bajo-demanda-cache-y-anti-fuga.md) — resuelven el catálogo 2D calibrado con radar y el motor predictivo bajo demanda sin fuga temporal.
-4. **Oleada 4**: [SPIKE-06](SPIKE-06-cartografia-progresiva-api-export-y-observabilidad.md) — cierra la entrega cartográfica progresiva, API, exportación trazable y observabilidad.
+3. **Oleada de Fuentes**: [SPIKE-08](SPIKE-08-verificacion-legal-fuentes-existentes.md) + [SPIKE-09](SPIKE-09-descubrimiento-fuentes-publicas-adicionales.md) — verifican legalmente fuentes existentes, descubren fuentes públicas adicionales y construyen lista blanca/negra.
+4. **Oleada 3**: [SPIKE-04](SPIKE-04-catalogo-topografico-2d-y-calibracion-radar.md) + [SPIKE-05](SPIKE-05-prediccion-bajo-demanda-cache-y-anti-fuga.md) — resuelven el catálogo 2D calibrado con radar y el motor predictivo bajo demanda sin fuga temporal.
+5. **Oleada 4**: [SPIKE-06](SPIKE-06-cartografia-progresiva-api-export-y-observabilidad.md) — cierra la entrega cartográfica progresiva, API, exportación trazable y observabilidad.
 
 ---
 
@@ -51,6 +52,8 @@ flowchart TD
 | [SPIKE-05](SPIKE-05-prediccion-bajo-demanda-cache-y-anti-fuga.md) | `KB-005` | Predicción bajo demanda, caché hidrológico y anti-fuga | 2 días | `ADR-005` |
 | [SPIKE-06](SPIKE-06-cartografia-progresiva-api-export-y-observabilidad.md) | `KB-006` | Cartografía progresiva, API, exportación y observabilidad | 2 días | `ADR-006` |
 | [SPIKE-07](SPIKE-07-ux-cartografica-honestidad-cientifica-y-cierre-dp.md) | `KB-007` | UX cartográfica multinivel, rigor científico y cierre `DP-*` | 2 días | `ADR-007`, `ADR-008` + cierre `DP-*` |
+| [SPIKE-08](SPIKE-08-verificacion-legal-fuentes-existentes.md) | `KB-043` | Verificación legal, acceso público y lista blanca de fuentes existentes | 2 días | Lista blanca/negra + actualización `KB-009`/`DP-002` |
+| [SPIKE-09](SPIKE-09-descubrimiento-fuentes-publicas-adicionales.md) | `KB-044` | Descubrimiento, acceso público y clasificación de fuentes adicionales | 3 días | `docs/FUENTES_CANDIDATAS.md` para merge a listas |
 
 ---
 
