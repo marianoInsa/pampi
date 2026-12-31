@@ -78,5 +78,5 @@ flowchart LR
 ## Cómo Arrancar Hoy
 
 1. Abrir [tablero-kanban.md](tablero-kanban.md) y revisar `KB-043`/`KB-044` en `En Revisión / QA` (pendiente HITL).
-2. Revisar y aprobar las listas consolidadas en [docs/FUENTES_LISTA_BLANCA.md](../docs/FUENTES_LISTA_BLANCA.md) y [docs/FUENTES_LISTA_NEGRA.md](../docs/FUENTES_LISTA_NEGRA.md); luego actualizar `DP-002`/`KB-009` y mover las tarjetas a `Hecho`.
+2. Resolver los pasos delegados de [docs/FUENTES_VERIFICACION.md](../docs/FUENTES_VERIFICACION.md) (17 fuentes en núcleo verificado, 35 en gestión) y aprobar las listas consolidadas en [docs/FUENTES_LISTA_BLANCA.md](../docs/FUENTES_LISTA_BLANCA.md) y [docs/FUENTES_LISTA_NEGRA.md](../docs/FUENTES_LISTA_NEGRA.md); luego actualizar `DP-002`/`KB-009` y mover las tarjetas a `Hecho`.
 3. Completar las Oleadas 3 y 4 (`SPIKE-04..06`) hasta superar el **Gate Arquitectónico** antes de crear código de producción en `Fase 1`.

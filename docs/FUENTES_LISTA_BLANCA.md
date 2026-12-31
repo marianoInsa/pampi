@@ -30,74 +30,84 @@
 | Lista negra (otro archivo) | 4 | 2 de `SPIKE-08` + 2 de `SPIKE-09` |
 | Plataformas (no fuentes) | 1 | `PLAT-GEE` |
 
+### Modo de consumo
+
+> Clasificación operativa de las 52 fuentes: `API/OGC` = consulta directa por endpoint/servicio OGC; `ARCHIVO` = descarga automatizable de archivo/objeto (CSV/TXT/GRIB/GeoTIFF/NetCDF/ZIP/PNG); `HTML/SPA` = scraping o interfaz web sin API/archivo estable. Incluye fuentes condicionales y pendientes; no cambia su estado.
+
+| Modo | Cantidad | Detalle |
+| --- | ---: | --- |
+| `API/OGC` | 13 | 1 activa (`CAND-21`) + 8 condicionales + 4 pendientes |
+| `ARCHIVO` | 27 | 8 activas + 5 condicionales + 14 pendientes |
+| `HTML/SPA` | 12 | 4 condicionales + 8 pendientes |
+
 ## Índice
 
 ### Lista blanca activa
 
-| ID | Fuente | Categoría | Estado | Acceso | Licencia |
-| --- | --- | --- | --- | --- | --- |
-| `AR-SNIH` | SNIH (Sistema Nacional de Información Hídrica) | hidrometría / meteorología | Lista blanca activa | Público anónimo (web) | Términos permisivos con atribución; CC sin versión declarada |
-| `GL-COPERNICUS-DEM` | Copernicus DEM GLO-30 (AWS Open Data) | DEM | Lista blanca activa | Público anónimo (S3) | Licencia Copernicus DEM GLO-30 Free & Open (atribución DLR/Airbus) |
-| `GL-CHIRPS` | CHIRPS v2 / v3 | precipitación | Lista blanca activa | Público anónimo (HTTPS) | Dominio público / CC0; v3 también CC-BY-4.0 |
-| `GL-DFO-FLOODRECORDS` | DFO — Global Flood Records | eventos históricos de inundación | Lista blanca activa | Público anónimo (wiki + Zenodo) | CC0 1.0 (Zenodo declara además CC-BY-4.0) |
-| `GL-HYDROSHEDS-V2` | HydroSHEDS v2 Core | hidrografía | Lista blanca activa | Público anónimo (índice JSON de descargas) | CC-BY-4.0 |
-| `CAND-10` | ONS Brasil — Reservorios | Hidrometría / embalses | Lista blanca activa | CSV/Parquet anónimo en S3/portal | `CC-BY 4.0` |
-| `CAND-21` | GEOGLOWS v2 | Pronóstico hidrológico | Lista blanca activa | REST/AWS S3 sin cuenta | `CC-BY-4.0` |
-| `CAND-27` | NOAA GFS | Meteorología / pronóstico | Lista blanca activa | NOMADS/HTTPS y AWS sin cuenta | Dominio público NOAA; atribución solicitada |
-| `CAND-30` | GPCC / DWD | Meteorología / precipitación | Lista blanca activa | Descarga directa anónima | `CC-BY-4.0`; atribución y DOI |
+| ID | Fuente | Categoría | Estado | Modo consumo | Acceso | Licencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AR-SNIH` | SNIH (Sistema Nacional de Información Hídrica) | hidrometría / meteorología | Lista blanca activa | ARCHIVO | Público anónimo (web) | Términos permisivos con atribución; CC sin versión declarada |
+| `GL-COPERNICUS-DEM` | Copernicus DEM GLO-30 (AWS Open Data) | DEM | Lista blanca activa | ARCHIVO | Público anónimo (S3) | Licencia Copernicus DEM GLO-30 Free & Open (atribución DLR/Airbus) |
+| `GL-CHIRPS` | CHIRPS v2 / v3 | precipitación | Lista blanca activa | ARCHIVO | Público anónimo (HTTPS) | Dominio público / CC0; v3 también CC-BY-4.0 |
+| `GL-DFO-FLOODRECORDS` | DFO — Global Flood Records | eventos históricos de inundación | Lista blanca activa | ARCHIVO | Público anónimo (wiki + Zenodo) | CC0 1.0 (Zenodo declara además CC-BY-4.0) |
+| `GL-HYDROSHEDS-V2` | HydroSHEDS v2 Core | hidrografía | Lista blanca activa | ARCHIVO | Público anónimo (índice JSON de descargas) | CC-BY-4.0 |
+| `CAND-10` | ONS Brasil — Reservorios | Hidrometría / embalses | Lista blanca activa | ARCHIVO | CSV/Parquet anónimo en S3/portal | `CC-BY 4.0` |
+| `CAND-21` | GEOGLOWS v2 | Pronóstico hidrológico | Lista blanca activa | API/OGC | REST/AWS S3 sin cuenta | `CC-BY-4.0` |
+| `CAND-27` | NOAA GFS | Meteorología / pronóstico | Lista blanca activa | ARCHIVO | NOMADS/HTTPS y AWS sin cuenta | Dominio público NOAA; atribución solicitada |
+| `CAND-30` | GPCC / DWD | Meteorología / precipitación | Lista blanca activa | ARCHIVO | Descarga directa anónima | `CC-BY-4.0`; atribución y DOI |
 
 ### Lista blanca condicional
 
-| ID | Fuente | Categoría | Estado | Acceso | Licencia |
-| --- | --- | --- | --- | --- | --- |
-| `GL-CEMS-EMS` | Copernicus EMS — On-Demand Mapping | evidencia espacial / emergencias | Lista blanca condicional | Portal/API pública 200; descarga de producto no verificada | CEMS On-Demand Mapping: libre, pleno y abierto con atribución; producto público descargable pendiente de verificar |
-| `AR-INA-SIYAH` | INA — SIyAH y GeoServer | hidrometría / pronóstico / alerta | Lista blanca condicional | Público anónimo (REST/JSON, WMS/WFS) | CC-BY-4.0 en Argentina.gob.ar/INA; alcance sobre `alerta.ina.gob.ar` a confirmar |
-| `AR-PNA-ALTURAS` | Prefectura Naval Argentina — Alturas de ríos | hidrometría / alerta | Lista blanca condicional | Público anónimo (HTML) | Sin licencia explícita en el portal de alturas |
-| `AR-SMN-DATOS` | SMN — Datos Abiertos | meteorología / pronóstico | Lista blanca condicional | Público anónimo (TXT/ZIP vía `ssl.smn.gob.ar`) | Contradicción: CC-BY-2.5-AR (política) vs ODbL-1.0 (catálogo) vs CC-BY-4.0 (RSS CAP) |
-| `AR-SMN-SINARAME` | SMN/SINARAME — Imágenes de radar | meteorología / radar | Lista blanca condicional | Público anónimo (visor SSRH; portal SMN bloquea curl) | CC-BY-4.0 en página Argentina.gob.ar/SINARAME; subdominio radar a confirmar |
-| `AR-AIC` | AIC — Cuencas Limay, Neuquén y Negro | hidrometría / pronóstico | Lista blanca condicional | Público anónimo (web/HTML) | Términos limitados a reproducción sin alteración con atribución/fecha; derivados no autorizados explícitamente |
-| `AR-APA-CHACO` | APA Chaco — Mapa Hidrometeorológico | hidrometeorología / riesgo hídrico | Lista blanca condicional | Público anónimo (visor web) | Sin licencia/términos verificados en el visor |
-| `AR-IGN` | IGN — MDE-Ar, GEOIDE-Ar16, WMS/WFS | DEM / geodesia / cartografía | Lista blanca condicional | Público anónimo (web, WMS/WFS) | Términos IGN: atribución, compartir libre/gratis, uso comercial solo en obras derivadas |
-| `GL-OPENMETEO-FLOOD` | Open-Meteo Flood API | pronóstico externo | Lista blanca condicional (habilitada con restricciones `SPIKE-02`) | Público anónimo sin API key (uso no comercial) | CC-BY-4.0 con restricción no comercial y límites de tasa; exportación permitida solo propagando restricciones (`DP-003`) |
-| `GL-GLOFAS` | GloFAS / CEMS-Flood (WMS + EWDS) | pronóstico hidrológico global | Lista blanca condicional | WMS público anónimo; descarga EWDS con registro gratuito | CEMS-FLOODS rev. 1 libre/abierta con avisos de atribución; datos restringidos con registro |
-| `GL-MAPZEN-TERRAIN` | Mapzen Terrain Tiles / Terrarium | DEM / pendiente | Lista blanca condicional | Público anónimo (S3) | Sin licencia única; atribución obligatoria por fuente (USGS/NOAA/otras) |
-| `GL-OSM` | OpenStreetMap / Overpass (defensas) | hidrografía urbana / defensas | Lista blanca condicional; `include_in_exports=false` | Público anónimo (Overpass) | ODbL 1.0 con atribución y share-alike; bloqueada hasta diseño legal/base separada |
-| `CAND-04` | CEDEI Chaco — Estaciones meteorológicas | Meteorología | Lista blanca condicional | Datos actuales públicos; histórico con registro gratuito | `CC-BY-4.0` declarado en JSON-LD del sitio |
-| `CAND-07` | ANA Brasil — HidroWeb / API | Hidrometría / meteorología | Lista blanca condicional | Portal Dados Abertos anónimo; API con registro/token | Dados abertos sin restricción de licencias; API con CPF/CNPJ |
-| `CAND-18` | INUMET Uruguay | Meteorología | Lista blanca condicional | Catálogo abierto con CSV/XML/XLSX anónimo | Licencia de Datos Abiertos de Uruguay (DAG) |
-| `CAND-19` | DINAGUA Uruguay — Observatorio Hídrico | Hidrometría | Lista blanca condicional | Página pública; CKAN histórico abierto; WFS con timeout | Licencia de Datos Abiertos de Uruguay (DAG) |
-| `CAND-24` | JRC Global Surface Water | Hidrografía / línea base | Lista blanca condicional | Descarga/GeoTIFF y WMTS públicos | Copernicus, sin restricción de uso; citación obligatoria |
+| ID | Fuente | Categoría | Estado | Modo consumo | Acceso | Licencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GL-CEMS-EMS` | Copernicus EMS — On-Demand Mapping | evidencia espacial / emergencias | Lista blanca condicional | ARCHIVO | Portal/API pública 200; descarga de producto no verificada | CEMS On-Demand Mapping: libre, pleno y abierto con atribución; producto público descargable pendiente de verificar |
+| `AR-INA-SIYAH` | INA — SIyAH y GeoServer | hidrometría / pronóstico / alerta | Lista blanca condicional | API/OGC | Público anónimo (REST/JSON, WMS/WFS) | CC-BY-4.0 en Argentina.gob.ar/INA; alcance sobre `alerta.ina.gob.ar` a confirmar |
+| `AR-PNA-ALTURAS` | Prefectura Naval Argentina — Alturas de ríos | hidrometría / alerta | Lista blanca condicional | HTML/SPA | Público anónimo (HTML) | Sin licencia explícita en el portal de alturas |
+| `AR-SMN-DATOS` | SMN — Datos Abiertos | meteorología / pronóstico | Lista blanca condicional | ARCHIVO | Público anónimo (TXT/ZIP vía `ssl.smn.gob.ar`) | Contradicción: CC-BY-2.5-AR (política) vs ODbL-1.0 (catálogo) vs CC-BY-4.0 (RSS CAP) |
+| `AR-SMN-SINARAME` | SMN/SINARAME — Imágenes de radar | meteorología / radar | Lista blanca condicional | HTML/SPA | Público anónimo (visor SSRH; portal SMN bloquea curl) | CC-BY-4.0 en página Argentina.gob.ar/SINARAME; subdominio radar a confirmar |
+| `AR-AIC` | AIC — Cuencas Limay, Neuquén y Negro | hidrometría / pronóstico | Lista blanca condicional | HTML/SPA | Público anónimo (web/HTML) | Términos limitados a reproducción sin alteración con atribución/fecha; derivados no autorizados explícitamente |
+| `AR-APA-CHACO` | APA Chaco — Mapa Hidrometeorológico | hidrometeorología / riesgo hídrico | Lista blanca condicional | API/OGC | Público anónimo (visor web) | Sin licencia/términos verificados en el visor |
+| `AR-IGN` | IGN — MDE-Ar, GEOIDE-Ar16, WMS/WFS | DEM / geodesia / cartografía | Lista blanca condicional | API/OGC | Público anónimo (web, WMS/WFS) | Términos IGN: atribución, compartir libre/gratis, uso comercial solo en obras derivadas |
+| `GL-OPENMETEO-FLOOD` | Open-Meteo Flood API | pronóstico externo | Lista blanca condicional (habilitada con restricciones `SPIKE-02`) | API/OGC | Público anónimo sin API key (uso no comercial) | CC-BY-4.0 con restricción no comercial y límites de tasa; exportación permitida solo propagando restricciones (`DP-003`) |
+| `GL-GLOFAS` | GloFAS / CEMS-Flood (WMS + EWDS) | pronóstico hidrológico global | Lista blanca condicional | API/OGC | WMS público anónimo; descarga EWDS con registro gratuito | CEMS-FLOODS rev. 1 libre/abierta con avisos de atribución; datos restringidos con registro |
+| `GL-MAPZEN-TERRAIN` | Mapzen Terrain Tiles / Terrarium | DEM / pendiente | Lista blanca condicional | ARCHIVO | Público anónimo (S3) | Sin licencia única; atribución obligatoria por fuente (USGS/NOAA/otras) |
+| `GL-OSM` | OpenStreetMap / Overpass (defensas) | hidrografía urbana / defensas | Lista blanca condicional; `include_in_exports=false` | API/OGC | Público anónimo (Overpass) | ODbL 1.0 con atribución y share-alike; bloqueada hasta diseño legal/base separada |
+| `CAND-04` | CEDEI Chaco — Estaciones meteorológicas | Meteorología | Lista blanca condicional | HTML/SPA | Datos actuales públicos; histórico con registro gratuito | `CC-BY-4.0` declarado en JSON-LD del sitio |
+| `CAND-07` | ANA Brasil — HidroWeb / API | Hidrometría / meteorología | Lista blanca condicional | API/OGC | Portal Dados Abertos anónimo; API con registro/token | Dados abertos sin restricción de licencias; API con CPF/CNPJ |
+| `CAND-18` | INUMET Uruguay | Meteorología | Lista blanca condicional | ARCHIVO | Catálogo abierto con CSV/XML/XLSX anónimo | Licencia de Datos Abiertos de Uruguay (DAG) |
+| `CAND-19` | DINAGUA Uruguay — Observatorio Hídrico | Hidrometría | Lista blanca condicional | ARCHIVO | Página pública; CKAN histórico abierto; WFS con timeout | Licencia de Datos Abiertos de Uruguay (DAG) |
+| `CAND-24` | JRC Global Surface Water | Hidrografía / línea base | Lista blanca condicional | API/OGC | Descarga/GeoTIFF y WMTS públicos | Copernicus, sin restricción de uso; citación obligatoria |
 
 ### Pendientes de solicitud
 
-| ID | Fuente | Categoría | Estado | Acceso | Licencia |
-| --- | --- | --- | --- | --- | --- |
-| `AR-SMN-SAT` | SMN — SAT / Alertas CAP | alerta institucional | Pendiente de solicitud | RSS CAP público pero desactualizado y con ítems 404; web 403; API JSON con JWT no automatizable | Política SMN CC-BY-2.5-AR; RSS CAP declara CC-BY-4.0 |
-| `AR-CONAE-SAOCOM` | CONAE — SAOCOM | SAR | Pendiente de solicitud | Catálogo público para búsqueda; descarga tras registro y licencia online | Licencia SAOCOM específica; requiere revisión legal |
-| `GL-SENTINEL-1` | Copernicus Sentinel-1 (CDSE) | SAR | Pendiente de solicitud | Catálogo STAC/OData anónimo; descarga con cuenta gratuita CDSE | Copernicus Sentinel Data Legal Notice (libre/plena/abierta con atribución) |
-| `GL-SENTINEL-2` | Copernicus Sentinel-2 (CDSE) | óptico | Pendiente de solicitud | Catálogo STAC/OData anónimo; descarga con cuenta gratuita CDSE | Copernicus Sentinel Data Legal Notice (libre/plena/abierta con atribución) |
-| `GL-NASA-GPM-IMERG` | NASA GPM / IMERG (GES DISC, Giovanni) | precipitación satelital | Pendiente de solicitud | Metadatos CMR anónimos; descarga/análisis con Earthdata Login gratuito | GPM data policy: datos gratuitos, citación requerida; sin licencia CC formal |
-| `GL-GOOGLE-FLOOD` | Google Flood Forecasting API / Flood Hub | pronóstico / alertas | Pendiente de solicitud | Solo Flood Hub web público; API requiere lista de espera, aprobación, proyecto y API key | Datos de API CC-BY-4.0; programa piloto sujeto a aprobación |
-| `CAND-02` | ICAA Corrientes — Estaciones y alertas | Hidrometría / meteorología | Pendiente de solicitud | Web pública; agregador de SNIH/INTA/Iberá/SMN | Sin licencia explícita; solicitar confirmación |
-| `CAND-03` | IDESF Santa Fe — Situación hídrica y WMS | Hidrometría / hidrografía / riesgo | Pendiente de solicitud | WMS público; partes XLS públicos | Sin licencia explícita localizada; solicitar |
-| `CAND-05` | INTA — SIGA | Meteorología / agrometeorología | Pendiente de solicitud | Portal de descarga libre sin autenticación | “Libre descarga” sin identificador de licencia; confirmar |
-| `CAND-06` | Defensa Civil Chaco | Alerta / protección civil | Pendiente de solicitud | Página institucional y acceso a información pública | Sin datos estructurados ni licencia; solicitar |
-| `CAND-08` | INMET Brasil | Meteorología / alertas | Pendiente de solicitud | ZIP históricos públicos; API WIS2 con timeout | Sitio `CC BY-ND 3.0`; licencia de datos a confirmar |
-| `CAND-09` | CEMADEN Brasil | Meteorología / alertas / hidrología | Pendiente de solicitud | PED con registro/token; alertas en panel | Sitio `CC BY-ND 3.0`; licencia de datos a confirmar |
-| `CAND-12` | DMH Paraguay — Niveles de río | Hidrometría | Pendiente de solicitud | Páginas públicas de niveles; histórico/Informes pagos | Sin licencia abierta explícita; solicitud con arancel |
-| `CAND-13` | SIAGUAPY / MADES Paraguay | Hidrometría / alertas / inventario | Pendiente de solicitud | Niveles, alertas e histórico público anónimo | URL de licencias oficial es SPA sin texto verificable; confirmar con MADES |
-| `CAND-14` | SENAMHI Bolivia | Hidrometría / meteorología | Pendiente de solicitud | Reportes PDF públicos; datos históricos presenciales/pagos | Sin licencia abierta explícita; solicitud con proforma |
-| `CAND-15` | EBY — Yacyretá | Hidrometría / embalse | Pendiente de solicitud | Informes diarios públicos; OAIP | Sin licencia explícita; confirmar autorización |
-| `CAND-16` | Itaipú Binacional | Hidrometría / embalse | Pendiente de solicitud | Boletín y estaciones públicos; datos técnicos por solicitud | Sin licencia explícita; solicitar por Ouvidoria |
-| `CAND-17` | Comisión Trinacional Pilcomayo | Hidrometría / meteorología | Pendiente de solicitud | Páginas públicas; descargas requieren registro/login | Sin licencia explícita; registro y confirmación |
-| `CAND-23` | Copernicus GFM | Evidencia espacial / inundación | Pendiente de solicitud | Portal/STAC; API con token y registro gratuito | Términos CEMS/Copernicus con citación |
-| `CAND-25` | MERIT DEM / MERIT Hydro | DEM / hidrografía | Pendiente de solicitud | Registro con formulario y contraseña | Doble licencia `CC BY-NC 4.0` u `ODbL 1.0`; no compatible directo con CC-BY-4.0 en bases derivadas |
-| `CAND-28` | NOAA CPC Daily Precipitation | Meteorología / precipitación | Pendiente de solicitud | Página oficial 200; descarga THREDDS con timeout | Términos no verificados en HTML crudo; confirmar con NOAA |
-| `CAND-29` | ECMWF ERA5 / CDS | Meteorología / reanálisis | Pendiente de solicitud | Registro gratuito y aceptación de licencia | `CC-BY-4.0` vía CDS (JSON-LD) |
-| `CAND-31` | Landsat / USGS | Satélite / evidencia espacial | Pendiente de solicitud | EarthExplorer/ERS; cuenta gratuita para archivo | Dominio público; atribución solicitada |
-| `CAND-32` | NASADEM | DEM | Pendiente de solicitud | Earthdata Login; catálogo 403/503 en la ventana | Dominio público / `CC0` |
-| `CAND-33` | ALOS World 3D — AW3D30 | DEM | Pendiente de solicitud | Registro JAXA obligatorio; página principal en mantenimiento | Uso gratuito incluso comercial con aviso previo y atribución |
-| `CAND-34` | NASA VIIRS NRT Flood (VCDWD) | Evidencia espacial / inundación | Pendiente de solicitud | Archivo NRT con Earthdata Login; ficha 403 | NASA abierto; confirmar licencia específica y registro |
+| ID | Fuente | Categoría | Estado | Modo consumo | Acceso | Licencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AR-SMN-SAT` | SMN — SAT / Alertas CAP | alerta institucional | Pendiente de solicitud | API/OGC | RSS CAP público pero desactualizado y con ítems 404; web 403; API JSON con JWT no automatizable | Política SMN CC-BY-2.5-AR; RSS CAP declara CC-BY-4.0 |
+| `AR-CONAE-SAOCOM` | CONAE — SAOCOM | SAR | Pendiente de solicitud | ARCHIVO | Catálogo público para búsqueda; descarga tras registro y licencia online | Licencia SAOCOM específica; requiere revisión legal |
+| `GL-SENTINEL-1` | Copernicus Sentinel-1 (CDSE) | SAR | Pendiente de solicitud | ARCHIVO | Catálogo STAC/OData anónimo; descarga con cuenta gratuita CDSE | Copernicus Sentinel Data Legal Notice (libre/plena/abierta con atribución) |
+| `GL-SENTINEL-2` | Copernicus Sentinel-2 (CDSE) | óptico | Pendiente de solicitud | ARCHIVO | Catálogo STAC/OData anónimo; descarga con cuenta gratuita CDSE | Copernicus Sentinel Data Legal Notice (libre/plena/abierta con atribución) |
+| `GL-NASA-GPM-IMERG` | NASA GPM / IMERG (GES DISC, Giovanni) | precipitación satelital | Pendiente de solicitud | ARCHIVO | Metadatos CMR anónimos; descarga/análisis con Earthdata Login gratuito | GPM data policy: datos gratuitos, citación requerida; sin licencia CC formal |
+| `GL-GOOGLE-FLOOD` | Google Flood Forecasting API / Flood Hub | pronóstico / alertas | Pendiente de solicitud | API/OGC | Solo Flood Hub web público; API requiere lista de espera, aprobación, proyecto y API key | Datos de API CC-BY-4.0; programa piloto sujeto a aprobación |
+| `CAND-02` | ICAA Corrientes — Estaciones y alertas | Hidrometría / meteorología | Pendiente de solicitud | HTML/SPA | Web pública; agregador de SNIH/INTA/Iberá/SMN | Sin licencia explícita; solicitar confirmación |
+| `CAND-03` | IDESF Santa Fe — Situación hídrica y WMS | Hidrometría / hidrografía / riesgo | Pendiente de solicitud | API/OGC | WMS público; partes XLS públicos | Sin licencia explícita localizada; solicitar |
+| `CAND-05` | INTA — SIGA | Meteorología / agrometeorología | Pendiente de solicitud | HTML/SPA | Portal de descarga libre sin autenticación | “Libre descarga” sin identificador de licencia; confirmar |
+| `CAND-06` | Defensa Civil Chaco | Alerta / protección civil | Pendiente de solicitud | HTML/SPA | Página institucional y acceso a información pública | Sin datos estructurados ni licencia; solicitar |
+| `CAND-08` | INMET Brasil | Meteorología / alertas | Pendiente de solicitud | ARCHIVO | ZIP históricos públicos; API WIS2 con timeout | Sitio `CC BY-ND 3.0`; licencia de datos a confirmar |
+| `CAND-09` | CEMADEN Brasil | Meteorología / alertas / hidrología | Pendiente de solicitud | API/OGC | PED con registro/token; alertas en panel | Sitio `CC BY-ND 3.0`; licencia de datos a confirmar |
+| `CAND-12` | DMH Paraguay — Niveles de río | Hidrometría | Pendiente de solicitud | HTML/SPA | Páginas públicas de niveles; histórico/Informes pagos | Sin licencia abierta explícita; solicitud con arancel |
+| `CAND-13` | SIAGUAPY / MADES Paraguay | Hidrometría / alertas / inventario | Pendiente de solicitud | HTML/SPA | Niveles, alertas e histórico público anónimo | URL de licencias oficial es SPA sin texto verificable; confirmar con MADES |
+| `CAND-14` | SENAMHI Bolivia | Hidrometría / meteorología | Pendiente de solicitud | HTML/SPA | Reportes PDF públicos; datos históricos presenciales/pagos | Sin licencia abierta explícita; solicitud con proforma |
+| `CAND-15` | EBY — Yacyretá | Hidrometría / embalse | Pendiente de solicitud | HTML/SPA | Informes diarios públicos; OAIP | Sin licencia explícita; confirmar autorización |
+| `CAND-16` | Itaipú Binacional | Hidrometría / embalse | Pendiente de solicitud | HTML/SPA | Boletín y estaciones públicos; datos técnicos por solicitud | Sin licencia explícita; solicitar por Ouvidoria |
+| `CAND-17` | Comisión Trinacional Pilcomayo | Hidrometría / meteorología | Pendiente de solicitud | ARCHIVO | Páginas públicas; descargas requieren registro/login | Sin licencia explícita; registro y confirmación |
+| `CAND-23` | Copernicus GFM | Evidencia espacial / inundación | Pendiente de solicitud | ARCHIVO | Portal/STAC; API con token y registro gratuito | Términos CEMS/Copernicus con citación |
+| `CAND-25` | MERIT DEM / MERIT Hydro | DEM / hidrografía | Pendiente de solicitud | ARCHIVO | Registro con formulario y contraseña | Doble licencia `CC BY-NC 4.0` u `ODbL 1.0`; no compatible directo con CC-BY-4.0 en bases derivadas |
+| `CAND-28` | NOAA CPC Daily Precipitation | Meteorología / precipitación | Pendiente de solicitud | ARCHIVO | Página oficial 200; descarga THREDDS con timeout | Términos no verificados en HTML crudo; confirmar con NOAA |
+| `CAND-29` | ECMWF ERA5 / CDS | Meteorología / reanálisis | Pendiente de solicitud | ARCHIVO | Registro gratuito y aceptación de licencia | `CC-BY-4.0` vía CDS (JSON-LD) |
+| `CAND-31` | Landsat / USGS | Satélite / evidencia espacial | Pendiente de solicitud | ARCHIVO | EarthExplorer/ERS; cuenta gratuita para archivo | Dominio público; atribución solicitada |
+| `CAND-32` | NASADEM | DEM | Pendiente de solicitud | ARCHIVO | Earthdata Login; catálogo 403/503 en la ventana | Dominio público / `CC0` |
+| `CAND-33` | ALOS World 3D — AW3D30 | DEM | Pendiente de solicitud | ARCHIVO | Registro JAXA obligatorio; página principal en mantenimiento | Uso gratuito incluso comercial con aviso previo y atribución |
+| `CAND-34` | NASA VIIRS NRT Flood (VCDWD) | Evidencia espacial / inundación | Pendiente de solicitud | ARCHIVO | Archivo NRT con Earthdata Login; ficha 403 | NASA abierto; confirmar licencia específica y registro |
 
 
 ### Plataformas (no son fuentes de datos)
@@ -129,6 +139,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (términos permisivos; confirmar versión CC en HITL).
 - **Evidencia:** https://snih.hidricosargentina.gob.ar/Terminos.aspx — `2026-12-31T00:41:13Z`, HTTP `200`, SHA-256 `7fbd7554506175ab34cb10a632b23abcc8227cb9d2e72b5777ce4d77caddc37e`; cita: "Se permite cualquier utilización de los datos... incluyendo una finalidad comercial, así como la creación de obras derivadas... obligación de reconocer, citar y/o enlazar a la entidad SIPH". Sitio `https://snih.hidricosargentina.gob.ar/` `2026-12-31T00:41:13Z` HTTP `200` (SHA-256 `2e01f552da4e32999e70cbdaff30e4624c4edabaf2c49e4a4e9383024761ca17`); `filtros.aspx` `2026-12-31T00:44:59Z` HTTP `200`.
 - **Estado:** Lista blanca activa.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** el dato telemétrico es crudo y no validado (aviso del sitio): marcarlo como tal para `RNF-11`. Confirmar versión CC con SIPH; sin API pública, evaluar extracción responsable en Fase 1.
 
 #### `GL-COPERNICUS-DEM` — Copernicus DEM GLO-30 (AWS Open Data / Copernicus)
@@ -150,6 +161,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (obligaciones de atribución específicas).
 - **Evidencia:** licencia https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf — `2026-12-31T00:43:24Z`, HTTP `200`, SHA-256 `9cd37d37ea654bbcaf0a2e059e6a3a5b5f76072824d8dd860ccf274ada8951bd`; cita: "The Licensor grants to the User the following non-exclusive rights of use... reproduction; distribution; communication to the General Public; adaptation, modification and combination". Bucket `https://copernicus-dem-30m.s3.amazonaws.com/?list-type=2&max-keys=3` `2026-12-31T00:40:59Z` HTTP `200` (SHA-256 `7b006900d61126783aac2f977f91218aa257cd095d9b2fff13c0d19e50706524`); tesela `...S27_00_W059_00_DEM.tif` `2026-12-31T00:46:09Z` HTTP `206` (range 0-0, SHA-256 del byte `a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c`); EULA `https://copernicus-dem-30m.s3.amazonaws.com/.../INFO/eula_F.pdf` HTTP `200` (117,522 B).
 - **Estado:** Lista blanca activa.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** fuente preferida para `SPIKE-04` frente a Mapzen/IGN por licencia clara y acceso anónimo; registrar obligatoriamente los avisos DLR/Airbus.
 
 #### `GL-CHIRPS` — CHIRPS v2 / v3 (Climate Hazards Center)
@@ -171,6 +183,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible.
 - **Evidencia:** página CHIRPS — `2026-12-31T00:40:57Z`, HTTP `200`, SHA-256 `3be79ebe5d7811808fcb2a309594a336754066fb618197e8082a76fa99f85c09`; cita: "CHIRPS data is in the public domain as registered with Creative Commons". Directorio v2 `https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/tifs/p05/2026/` `2026-12-31T00:42:17Z` HTTP `200` (SHA-256 `7de99b048ef777b957f4736a7cc10460b368fed616b57b72676d51e92b24b718`); archivo `chirps-v2.0.2026.01.01.tif.gz` `2026-12-31T00:44:56Z` HTTP `206` (rango 0-1023, SHA-256 parcial `41c262e0551105faad7194a1bead14cba808ec74209ac331c26c789b27702303`). Página v3 `https://www.chc.ucsb.edu/data/chirps3` `2026-12-31T00:42:20Z` HTTP `200` ("licensed under a Creative Commons Attribution 4.0 International License").
 - **Estado:** Lista blanca activa.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** usar v2 solo hasta dic-2026; planificar v3 en `KB-013`; verificar DOI/citación en exportaciones.
 
 #### `GL-DFO-FLOODRECORDS` — DFO Global Flood Records (Dartmouth Flood Observatory)
@@ -192,6 +205,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible.
 - **Evidencia:** https://floodobservatory.colorado.edu/wiki/FloodRecords — `2026-12-31T00:43:34Z`, HTTP `200`, SHA-256 `fc23b601c46699ac64eeb58f779bf0e4e667f726ffa0a4598f5712fb7e43080b`; cita: "The data below is released under a Creative Commons Zero (CC0) public domain dedication, ensuring unrestricted access, reuse, and redistribution". Zenodo `https://doi.org/10.5281/zenodo.19288170` `2026-12-31T00:44:54Z` HTTP `200` (SHA-256 `bc9bab2a64f908b4b1d28f3dfa7f79a8e0e3efbd19cf700a092a8b9cad21b6ca`); contacto `https://floodobservatory.colorado.edu/wiki/Contact` `2026-12-31T00:43:35Z` HTTP `200`.
 - **Estado:** Lista blanca activa.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** sirve para catálogo/estadística de eventos, **no** para manchas SAR de `DP-015`; los mapas de extensión no están disponibles públicamente (ver lista negra).
 
 #### `GL-HYDROSHEDS-V2` — HydroSHEDS v2 Core
@@ -213,6 +227,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones.
 - **Evidencia:** página del producto — `2026-12-31T00:41:10Z`, HTTP `200`, SHA-256 `3c529417776a5fecb9408e1e5d8785cf6bca874011c4d48eabebfb28853b2168`; cita: "The core products of HydroSHEDS v2 are freely available... distributed under a CC-BY 4.0 license". TechDoc `2026-12-31T00:43:23Z`, HTTP `200`, SHA-256 `d1a26b8bec211a8006c52ac98ae9177ef30707b637992324bbd2b841486cf879` (§4.1: CC-BY-4.0 + pedido de no redistribución íntegra); índice de descargas `2026-12-31T00:44:57Z`, HTTP `200`, SHA-256 `28a3b61e2c6ade29fc4e8eed5c409a6704b73dad36e80324ca2d90934aecba6d`.
 - **Estado:** Lista blanca activa.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** reemplazo aprobado de HydroRIVERS v10 para el Grafo Hidrológico; pendiente descarga/procesamiento/umbral/re-benchmark (`SPIKE-03`). No publicar el dataset crudo completo.
 
 #### `CAND-10` — ONS Brasil — Dados Hidráulicos por Reservatório
@@ -234,6 +249,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible (CC-BY 4.0).
 - **Evidencia:** https://dados.ons.org.br/dataset/dados-hidrologicos-res (`200`, `2026-12-31T00:42:12Z`, `sha256:85bc1135aa7c`): “Licença Creative Commons Atribuição”; CSV directo (`206` a `Range 0-4095`, `2026-12-31T00:44:58Z`, `sha256:882e39909d15`) con encabezado `val_nivelmontante;val_vazaoafluente;val_vazaovertida;...`; https://registry.opendata.aws/ons-opendata-portal/ (`200`, `2026-12-31T00:54:21Z`, `sha256:81895c8e2846`; encabezados crudos en `/tmp/opencode/spike-09/raw/f10_ons_aws.headers`) cita `CC-BY 4.0` y acceso sin cuenta.
 - **Estado:** **Lista blanca activa**.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** muy útil para dinámica de embalses aguas arriba y operación de Itaipú/Paraná; no reemplaza estaciones locales. Próximo paso: verificar zerodatum/equivalencia con cotas locales y cobertura de reservatórios de interés.
 
 #### `CAND-21` — GEOGLOWS v2 — Pronóstico global de caudal
@@ -255,6 +271,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible.
 - **Evidencia:** https://geoglows.ecmwf.int/license (`200`, `2026-12-31T00:43:04Z`, `sha256:f61e1d2f5b57`): “Data License… CC BY 4.0”; https://registry.opendata.aws/geoglows-v2/ (`200`, `2026-12-31T00:43:05Z`, `sha256:550a7ed0efb7`): “No AWS account required… CC BY 4.0”; API `https://geoglows.ecmwf.int/api/v2/dates` (`200`, `2026-12-31T00:46:03Z`, `sha256:5018361b4c26`): lista de fechas `2026123000…`.
 - **Estado:** **Lista blanca activa**.
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** alternativa/complemento modular a Open-Meteo Flood/GloFAS (`DP-003`) con licencia más limpia y acceso directo; útil para `RF-02`/`RF-09` y reemplazo de proveedor único (`RD-02`). Próximo paso: evaluar IDs de río para la cuenca piloto y validar contra INA/observaciones antes de Fase 1.
 
 #### `CAND-27` — NOAA GFS — Global Forecast System
@@ -276,6 +293,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible (dominio público/abierto con atribución).
 - **Evidencia:** https://nomads.ncep.noaa.gov/ (`200`, `2026-12-31T00:43:17Z`, `sha256:f5dbc89b0e91`): “GFS 0.25 Degree… 6 hours… grib filter / https”; https://registry.opendata.aws/noaa-gfs-bdp-pds/ (`200`, `2026-12-31T00:43:18Z`, `sha256:eaa1b3126e2f`): “NOAA data disseminated through NODD are open to the public and can be used as desired… requests attribution… no endorsement”.
 - **Estado:** **Lista blanca activa**.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** insumo de pronóstico de precipitación para el motor 1D y escenarios; complementa SMN/ECMWF. Próximo paso: definir subsetting de variables disponibles y tamaño/caché para austeridad (`RNF-03`).
 
 #### `CAND-30` — GPCC / DWD — Precipitación grillada global
@@ -297,6 +315,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible (CC-BY 4.0 con atribución/DOI).
 - **Evidencia:** https://opendata.dwd.de/climate_environment/GPCC/html/download_gate.html (`200`, `2026-12-31T00:43:24Z`, `sha256:e5c1a8549d69`): “GPCC Precipitation Analysis Daily Version 2025… 0.5°, 1.0°… 1982-2025”; https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html (`200`, `2026-12-31T00:46:15Z`, `sha256:2cb521de6ed6`): “Re-use is permitted solely under… CC BY 4.0 providing the source is duly acknowledged”; https://www.dwd.de/EN/ourservices/gpcc/gpcc (`200`, `2026-12-31T00:43:24Z`, `sha256` en evidencia): productos y requisito de DOI.
 - **Estado:** **Lista blanca activa**.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** útil para climatología, validación y tendencias; no reemplaza lluvia local. Próximo paso: registrar DOI y versión usados; incluir atribución exacta en exportaciones.
 
 ### Lista blanca condicional
@@ -320,6 +339,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (atribución; excluir datos restringidos).
 - **Evidencia:** https://mapping.emergency.copernicus.eu/terms-and-conditions/ — `2026-12-31T00:43:28Z`, HTTP `200`, SHA-256 `a98339430f802ea412b266b63b9d31add0e8036c9ae9c1ec2741d0c47af450d8`; cita: "users are granted free access ... for the following purposes ... reproduction; distribution; communication to the public; adaptation, modification and combination". Portal `https://emergency.copernicus.eu/` `2026-12-31T00:40:49Z` HTTP `200` (SHA-256 `c7d20b86098f77301f534172ec61d0a25b86e9d90a3c80ffeff4a260536aa54c`); página de datos `https://emergency.copernicus.eu/data` `2026-12-31T00:43:29Z` HTTP `200` ("Access, visualise and download CEMS data for free"). API pública `https://mapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/` `2026-12-31T00:57:45Z` HTTP `200` (49 B; SHA-256 `1fee0691a0e23855c9e78aacbc91a2890a8f33a7d9470d4423b108672df8df72`; cuerpo `{"code":"Activation code parameter is mandatory"}`, evidencia `evidence_qa.json`).
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** portal y licencia verificados, pero **no se descargó un producto público de activación**; permanece condicional y con `include_in_exports=false` hasta verificar un producto descargable y trazable en Fase 1/`SPIKE-04`. No usar para `DP-015` si no hay activación sobre la cuenca; complementar con Sentinel-1/SAOCOM.
 - **Reconciliación `SPIKE-09` (duplicado `CAND-22`):** evidencia de términos CEMS (`mapping.emergency.copernicus.eu/terms-and-conditions/` 200 `00:43:07Z`) y autorización de activaciones (`Only Authorised User can request the service`); se mantiene **Lista blanca condicional** con `include_in_exports=false` hasta verificar un producto público descargable. La propuesta previa de `SPIKE-09` como condicional coincide.
 
@@ -342,6 +362,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (CC-BY-4.0 con atribución; confirmar subdominio).
 - **Evidencia:** T&C Argentina.gob.ar — `2026-12-31T00:40:33Z`, HTTP `200`, SHA-256 `7ceedc544ee24ab8a6c1a27ad3712ce140a8c6910feeb2de548ee8348c78cbf9`; cita: "El Administrador licencia todos sus contenidos bajo la licencia Creative Commons Atribución 4.0 Internacional... excepto cuando se declare lo contrario". Catálogo API `https://alerta.ina.gob.ar/pub/datos/capabilities` `2026-12-31T00:40:31Z` HTTP `200` (SHA-256 `3590ba5c54467ddfe1b6972e783358550f3d735bf089fb528f2ca71904cde7ca`); GeoServer WMS `2026-12-31T00:45:59Z` HTTP `200` (SHA-256 `6c8ca0b43193e2e568113c928390fb468c6b774f7dcd34a6be0985bdc55da957`); `ina.gob.ar/siyah` `2026-12-31T00:40:33Z` HTTP `200`.
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** clave para la cuenca piloto. Elevar consulta formal a INA para confirmar CC-BY-4.0 en `alerta.ina.gob.ar`; mientras tanto mantener `include_in_exports=false` (`SPIKE-02`). `seriesProno` vacío para Corrientes en prueba previa (limitación operativa). Pronósticos y alertas son orientativos y no sustituyen avisos oficiales de Defensa/Protección Civil/PNA/SMN (`RF-26`); exponer incertidumbre y no presentar datos crudos como deterministas (`RNF-12`).
 
 #### `AR-PNA-ALTURAS` — Prefectura Naval Argentina — Alturas de ríos
@@ -363,6 +384,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal.
 - **Evidencia:** https://contenidosweb.prefecturanaval.gob.ar/alturas/index.php — `2026-12-31T00:40:33Z`, HTTP `200`, SHA-256 `ec28dddaeb8677b66f7284ccc8d6bd4c6a68b4e0d4c60abd4e2a9a59618cc019`; cita: "FUENTES y ACLARACIONES: - Los datos de los hidrómetros argentinos son obtenidos por la Prefectura Naval Argentina..." (sin mención de licencia). Histórico `...?page=historico&tiempo=7&id=130` `2026-12-31T00:46:09Z` HTTP `200` (SHA-256 `5ff9d91d719b69e3...`, 477,530 B). Página Argentina.gob.ar `2026-12-31T00:40:34Z` HTTP `200`.
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** bloqueante legal para fusión/exportación (`SPIKE-02`); solicitar autorización escrita a PNA vía `info@prefecturanaval.gob.ar`. Datos de Corrientes útiles para la cuenca piloto. Alturas/estados/umbrales son orientativos y pueden tener demora o revisión; no sustituyen alerta oficial de PNA/Defensa Civil (`RF-26`, `RNF-12`).
 
 #### `AR-SMN-DATOS` — Servicio Meteorológico Nacional — Datos Abiertos
@@ -384,6 +406,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal (la política CC-BY-2.5-AR sería compatible con atribución; ODbL impone share-alike).
 - **Evidencia:** Disposición 25/2022 `https://servicios.infoleg.gob.ar/infolegInternet/anexos/360000-364999/361173/disp25.pdf` — `2026-12-31T00:40:37Z`, HTTP `200`, SHA-256 `47969d8bdc4dea8dbb4ab0e135996833eba3d416445aa2d798bee0eeb24ed5aa`; cita: "el SMN comparte sus contenidos bajo la licencia Creative Commons Atribución 2.5 Argentina". Catálogo `https://monitoreo.datos.gob.ar/catalog/smn/data.json` `2026-12-31T00:40:34Z` HTTP `200` (SHA-256 `79911e3d90224e30c33902a769c144438186744c3507ef9587868e773f976e41`; `"license": "Open Database License (ODbL) v1.0"`). Observación `datohorario20261229.txt` `2026-12-31T00:42:16Z` HTTP `200` (190,128 B; SHA-256 `70d91190b1920233fe8879d0a09d7b0a4cf0224e4370db927ed55dcf4e31334d`); pronóstico `pron20261230.txt` `2026-12-31T00:42:17Z` HTTP `200` (341,866 B; SHA-256 `77716411ee8b03edf19072a38c555616d162c6753f2ac4a387c9d95cc3a1e093`). `www.smn.gob.ar/descarga-de-datos` `2026-12-31T00:40:34Z` HTTP `403` (Cloudflare; no se intentó bypass).
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** el archivo del día corriente (`datohorario20261230.txt`) devolvió "El archivo no existe" a las 00:40 UTC; usar el día anterior como en `SPIKE-02`. Enviar consulta formal al SMN para resolver licencia y obtener `PAD_legales.pdf`.
 
 #### `AR-SMN-SINARAME` — SMN/SINARAME — Imágenes de radar
@@ -405,6 +428,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (CC-BY-4.0 en página Argentina.gob.ar; confirmar subdominio).
 - **Evidencia:** página Argentina.gob.ar SINARAME — `2026-12-31T00:40:36Z`, HTTP `200`, SHA-256 `f3dc65ab11bba69887b094bd00eff557c0e5e2e8da64bd9eba02c9168742e7eb`; pie: "Los contenidos de Argentina.gob.ar están licenciados bajo Creative Commons Atribución 4.0 Internacional". Visor `https://radares.hidricosargentina.gob.ar/` `2026-12-31T00:43:22Z` HTTP `200` (SHA-256 `5e9680a072ed42f581c3e4eb820a3da5e39059e3abe8071705fb64503ac5b08d`); `www.smn.gob.ar/radar` `2026-12-31T00:40:36Z` HTTP `403`.
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** usar solo como capa visual de apoyo si se confirma licencia/descarga; no sustituye alertas oficiales (`RF-26`).
 
 #### `AR-AIC` — Autoridad Interjurisdiccional de las Cuencas (AIC)
@@ -426,6 +450,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal (términos limitados).
 - **Evidencia:** términos https://www.aic.gob.ar/sitio/terminos-condiciones.aspx — `2026-12-31T00:43:23Z`, HTTP `200`, SHA-256 `2446fca3a74bf44e5d6940a1ec7aa63642e7299fea999aed562e11688f59803c`; cita: "La información publicada en esta página puede ser reproducida o copiada mientras sean mantenidos el orden, contenido del texto... y se identifiquen claramente la fecha de emisión y la AIC como fuente". Datos `2026-12-31T00:41:20Z` HTTP `200` (SHA-256 `375baa9452e7b9ea...`); contacto `2026-12-31T00:43:23Z` HTTP `200`.
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** fuente potencial para extensibilidad a cuencas patagónicas (`RD-04`/`RNF-04`), no para v1.0 piloto; pedir autorización si se integra. Pronósticos/alertas orientativos y con incertidumbre; no sustituyen avisos oficiales de Defensa/Protección Civil ni organismos competentes (`RF-26`, `RNF-12`).
 
 #### `AR-APA-CHACO` — Administración Provincial del Agua (Chaco) — Mapa Hidrometeorológico
@@ -447,6 +472,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal.
 - **Evidencia:** visor `https://mapas.apachaco.gob.ar/` — `2026-12-31T00:41:21Z`, HTTP `200`, SHA-256 `a57538dc9ee9d4eb29112b88617c37a1615c80d2aaf703d27d8040c2252a15b5`; contenido muestra "Administración Provincial del Agua" y capas "Zonificación de Riesgo Hídrico: Res. 121/14... Res. 303/17". Directorio oficial `https://mapadelestado.chaco.gob.ar/dependencia/ver/1368` `2026-12-31T00:44:58Z` HTTP `200` (SHA-256 `0e1d2f10b967e4ffeb1b404b3e77bdd27822c364ef8d630404d92c66cfe68a5e`; `apa@chaco.gob.ar`). `www.apachaco.gob.ar` `2026-12-31T00:41:21Z` HTTP `404` (probaron dominio alternativo).
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** muy relevante para la cuenca piloto (`DP-001`): solicitar oficialmente capas GeoJSON/PMTiles y autorización de uso/derivación. La app `elnino.ptpchaco.org.ar` es de terceros no oficiales y no se considera fuente.
 - **Reconciliación `SPIKE-09` (duplicado `CAND-01`):** `SPIKE-09` confirmó endpoints JSON públicos anónimos (`/public/estaciones/chaco_datos` 200 `2026-12-31T00:49:48Z`, `/public/indicadores-alerta/reportes/vigente` 200 `00:49:49Z`) y el canal de acceso a la información; se mantiene **Lista blanca condicional** con `include_in_exports=false` hasta confirmación de licencia/uso. La propuesta previa de `SPIKE-09` como pendiente se reconcilia por existir acceso público directo, sin habilitar uso/exportación.
 
@@ -469,6 +495,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (términos propios; no es CC-BY estándar).
 - **Evidencia:** términos https://www.ign.gob.ar/descargas/tyc1.html — `2026-12-31T00:45:18Z`, HTTP `200`, SHA-256 `702e96596719d95c773d67112f43f8e19c304e5036a8d3941b357393436fde31`; cita: "Debe citarse la fuente... 'FUENTE: Instituto Geográfico Nacional de la República Argentina'... Los datos descargados deben compartirse de manera libre y gratuita". PDF de términos `https://riesgo.ign.gob.ar/pdf/Terminos-y-condiciones-de-uso-IGN.pdf` `2026-12-31T00:45:18Z` HTTP `200` (SHA-256 `486bbdf3bed6e4ba...`); WMS `https://wms.ign.gob.ar/geoserver/ows?service=wms&version=1.3.0&request=GetCapabilities` `2026-12-31T00:44:51Z` HTTP `200` (SHA-256 `c73f1d10dcf7f86a...`); datos abiertos `2026-12-31T00:43:37Z` HTTP `200`.
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** confirmar con IGN qué `tyc` aplica a MDE-Ar y GEOIDE-Ar16; útil como alternativa nacional a Copernicus DEM y para `DP-007`.
 
 #### `GL-OPENMETEO-FLOOD` — Open-Meteo Flood API
@@ -490,6 +517,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (no comercial + atribución + límites).
 - **Evidencia:** términos `https://open-meteo.com/en/terms` — `2026-12-31T00:40:38Z`, HTTP `200`, SHA-256 `66a4f08a9882b815128bae4d139aa57bd33969ff558500cb639eb80169f1c34c`; cita: "You may only use the free API services for non-commercial purposes. You accept to the CC-BY 4.0 licence... Less than 10'000 API calls per day, 5'000 per hour and 600 per minute". API `https://flood-api.open-meteo.com/v1/flood?...` `2026-12-31T00:40:38Z` HTTP `200` (310 B; SHA-256 `39605477c9ddc112...`).
 - **Estado:** Lista blanca condicional (habilitada para uso/exportación no comercial con restricciones propagadas según `SPIKE-02`/`DP-003`).
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** la clasificación condicional refleja la restricción no comercial y los límites de tasa, **no un bloqueo nuevo**: sigue siendo el único exportable verificado de `SPIKE-02` con `license_verified=true`, atribución y `use_restrictions` propagadas (`uso_no_comercial`, límites). Si el uso deviene comercial o no se respetan límites/atribución, deshabilitar y migrar a GloFAS directo (`DP-003`).
 
 #### `GL-GLOFAS` — Global Flood Awareness System (GloFAS) / CEMS-Flood
@@ -511,6 +539,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (atribución; excluir/restringir datasets restringidos).
 - **Evidencia:** licencia `https://ewds.climate.copernicus.eu/licences/cems-floods` — `2026-12-31T00:40:41Z`, HTTP `200`, SHA-256 `82760a2ad3c48b2d988054006a8cd62e6dc7a41252f043934ba82f17e962a49e`; cita: "users are granted free access ... reproduction; distribution; communication to the public; adaptation, modification and combination". Términos EWDS `https://ewds.climate.copernicus.eu/disclaimer-privacy` `2026-12-31T00:40:47Z` HTTP `200` (SHA-256 `ebbee97c5a4e9ac7...`; "Download of Content requires prior registration"). WMS `https://ows.globalfloods.eu/glofas-ows/ows.py?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities` `2026-12-31T00:44:47Z` HTTP `200` (161,869 B; SHA-256 `af5ede773a5d2a7d...`). Guía de descarga `2026-12-31T00:46:50Z` HTTP `200`.
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** reemplazo directo de Open-Meteo (`DP-003`); WMS ya público; para series/NetCDF se requiere registro gratuito ECMWF (no creado en esta corrida). Verificar cobertura local del modelo hidrológico antes de usar en la cuenca piloto.
 
 #### `GL-MAPZEN-TERRAIN` — Mapzen Terrain Tiles / Terrarium (AWS Open Data)
@@ -532,6 +561,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (atribución por fuente); requiere revisión si se usa en producción.
 - **Evidencia:** `https://registry.opendata.aws/terrain-tiles/` — `2026-12-31T00:41:12Z`, HTTP `200`, SHA-256 `3705b787fbfac867f0b2462bb4249c19c7eff32a4cf86482473e5fce3c457a3e`; `attribution.md` `2026-12-31T00:41:12Z` HTTP `200` (SHA-256 `2ce4d3414b4592d17ad56a5af57feb480686ddcfb0a3e4ea0b566d28cde13567`; "Attribution is required for many terrain tile data providers..."); tesela `terrarium/10/313/671.png` `2026-12-31T00:41:12Z` HTTP `200` (37,233 B; SHA-256 `22efc0cab7465514...`).
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** usar solo como respaldo de PoC; en `SPIKE-04` preferir Copernicus DEM (activa) o IGN (condicional).
 
 #### `GL-OSM` — OpenStreetMap / Overpass API (defensas y elementos urbanos)
@@ -553,6 +583,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones; requiere diseño legal por ODbL share-alike (mantener base separada y atribuir) y permanece bloqueada para fusión/exportación hasta aprobación HITL.
 - **Evidencia:** `https://www.openstreetmap.org/copyright` — `2026-12-31T00:41:18Z`, HTTP `200`, SHA-256 `3f991b932bef199aa5df4d26d912913dba17b9c21bb92c9f50469c14ed6d3c12`; cita: "OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation". Overpass status `https://overpass-api.de/api/status` `2026-12-31T00:41:19Z` HTTP `200` (SHA-256 `48815ee94a7c2fe2...`).
 - **Estado:** Lista blanca condicional.
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** usado en `DP-015` para máscaras OSM/manuales de defensas; **no habilitado para fusión/exportación (`include_in_exports=false`)** hasta resolver diseño legal ODbL/share-alike con base separada; documentar atribución y consultar límites de uso de Overpass en Fase 2.
 
 #### `CAND-04` — CEDEI Chaco — Estaciones Meteorológicas del Chaco
@@ -574,6 +605,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (atribución y verificación de términos del registro).
 - **Evidencia:** https://estaciones-produccion.chaco.gob.ar/ (`200`, `2026-12-31T00:41:21Z`, `sha256:685c1d999e4a`): “Los datos meteorológicos son públicos y se actualizan cada 10 minutos”; JSON-LD: `"name":"Datos Meteorológicos del Chaco"... "license":"https://creativecommons.org/licenses/by/4.0/"`; contacto y solicitud de históricos `cedeichaco@chaco.gov.ar`.
 - **Estado:** **Lista blanca condicional**.
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** fuente local muy relevante para lluvia/estado de suelo en Chaco; complementa SMN/APA. Bloqueante menor: confirmar alcance legal del JSON-LD y condiciones de registro para históricos; sin API formal, el conector deberá documentar extracción estable o solicitar API.
 
 #### `CAND-07` — ANA Brasil — HidroWeb y API HidroWebService
@@ -595,6 +627,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (datos abiertos con atribución) para portal; API requiere revisión operativa/legal por CPF/CNPJ y autenticación.
 - **Evidencia:** https://dadosabertos.ana.gov.br/ (`200`, `2026-12-31T00:41:47Z`, `sha256:530a37694aff`); https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos (`200`, `2026-12-31T00:41:47Z`, `sha256:718ff2f1aa34`): “Os dados abertos são disponibilizados livremente… sem restrição de licenças…” ; https://www.ana.gov.br/hidrowebservice/api-docs (`200`, `2026-12-31T00:44:26Z`, `sha256:ab715ea45626`): “securityDefinitions… Authorization… bearer… JWT”; manual oficial (`200`, `2026-12-31T00:51:25Z`, `sha256:89e2929cb436`) instruye e-mail con CPF/CNPJ.
 - **Estado:** **Lista blanca condicional** (portal abierto anónimo; API pendiente de registro/autorización).
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** prioridad alta para aguas arriba del Paraná (Brasil). Usar inicialmente Portal de Dados Abertos/HidroWeb; API queda bloqueada hasta evaluar si PAMPI puede solicitar acceso con CPF/CNPJ o vía institución aliada. No se probó token ni se creó cuenta.
 
 #### `CAND-18` — INUMET Uruguay — Catálogo de Datos Abiertos
@@ -616,6 +649,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (atribución y referencia a licencia DAG).
 - **Evidencia:** https://catalogodatos.gub.uy/dataset/inumet-observaciones-meteorologicas-temperatura-del-aire-en-el-uruguay (`200`, `2026-12-31T00:42:38Z`, `sha256:168e861a3ca1`): recursos CSV/XML/XLSX y “Licencia de DAG de Uruguay”; CKAN `package_show` (`200`, `2026-12-31T00:46:13Z`, `sha256:62bb86c2923a`): licencia y 8 recursos; https://catalogodatos.gub.uy/organization/inumet (`200`, `2026-12-31T00:42:37Z`, `sha256:295005be65ca`).
 - **Estado:** **Lista blanca condicional**.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** útil para lluvia/temperatura en cuenca del Uruguay y como comparación regional; cobertura de estaciones seleccionadas puede ser insuficiente para la cuenca piloto chaqueña. Verificar en el catálogo los datasets de precipitación y viento y su cobertura temporal exacta.
 
 #### `CAND-19` — DINAGUA Uruguay — Observatorio Hidrológico Nacional
@@ -637,6 +671,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones para CKAN; requiere confirmación para datos actuales.
 - **Evidencia:** https://www.gub.uy/ministerio-ambiente/tramites-y-servicios/servicios/observatorio-hidrologico-nacional (`200`, `2026-12-31T00:42:39Z`, `sha256:c4c8c937a335`): “plataforma de información hidrológica, de libre acceso…”; CKAN package_search (`200`, `2026-12-31T00:45:32Z`, `sha256:58f6c1418b8a`): 4 datasets, “Licencia de DAG de Uruguay”; visualizador (`000`, timeout, `2026-12-31T00:46:02Z`); WFS (`000`, timeout, `2026-12-31T00:42:59Z`).
 - **Estado:** **Lista blanca condicional** (datos históricos abiertos; acceso actual pendiente de verificación).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** valor limitado para la cuenca piloto chaqueña, alto para cobertura Uruguay/Cuenca del Plata. Revisar si hay API/visor accesible desde red de PAMPI y si la licencia DAG cubre datos actuales; no usar históricos 2017–2019 como operativos.
 
 #### `CAND-24` — JRC Global Surface Water
@@ -658,6 +693,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (citación/atribución).
 - **Evidencia:** https://global-surface-water.appspot.com/download (`200`, `2026-12-31T00:43:13Z`, `sha256:3eb4755a7dd3`): “Last updated: 15-10-2026”; “All data… free of charge, without restriction of use… proper acknowledgement… Source: EC JRC/Google”; https://global-surface-water.appspot.com/faq (`200`, `2026-12-31T00:43:13Z`): “full and open access conforming to the Copernicus Regulation”.
 - **Estado:** **Lista blanca condicional**.
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** útil para línea base de agua permanente/estacional, máscaras y validación de inundación histórica (`DP-015`), no para monitoreo NRT. Próximo paso: recortar teselas de la cuenca piloto y documentar versión/atribución.
 - **Reconciliación `SPIKE-09` (duplicado `CAND-26`):** evidencia de copyright y consulta Overpass (`openstreetmap.org/copyright` 200 `00:43:16Z`; consulta mínima 200 `00:46:06Z`) confirma ODbL 1.0 y share-alike; se mantiene **Lista blanca condicional** con `include_in_exports=false` hasta diseño legal/base separada. No es compatible directo con `CC-BY-4.0` para bases derivadas.
 
@@ -682,6 +718,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones una vez habilitado acceso estable.
 - **Evidencia:** RSS `https://ssl.smn.gob.ar/feeds/CAP/rss_alertaCAP_nuevo.xml` — `2026-12-31T00:40:35Z`, HTTP `200`, SHA-256 `949c5408f1227c9aa8969f9c9decd38468968bf8da08fc778e96f9dc7f28be8a`; cita: "Copyright 2025 SMN ... Licencia CC BY 4.0". Ítem CAP `https://ssl.smn.gob.ar/feeds/CAP/cap_salida/CAP_20260927150200_Tormenta_Llanura_alertas_104.xml` `2026-12-31T00:44:53Z` HTTP `404` (SHA-256 `c904d2da54c58577...`); variantes `rss_alertaCAP.xml` y otro ítem también 404; `www.smn.gob.ar/alertas` HTTP `403`.
 - **Estado:** Pendiente de solicitud.
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** no crear cuenta ni reutilizar JWT; solicitar a SMN feed CAP vigente o API pública. Mantener SAT fuera de integración hasta respuesta.
 
 #### `AR-CONAE-SAOCOM` — CONAE — Productos SAOCOM
@@ -703,6 +740,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal.
 - **Evidencia:** página de acceso — `2026-12-31T00:41:14Z`, HTTP `200`, SHA-256 `6afbde361e2530639da63138ee7fee4d7a24ada9c42462b5d9bedd8da481e3c0`; cita: "El registro en el siguiente Formulario y la aceptación de los Términos y Condiciones de la Licencia... habilitan el acceso". Registro `https://registro.conae.gov.ar/registracion/view/` `2026-12-31T00:41:14Z` HTTP `200` (SHA-256 `29967490d533c5e1...`); catálogo `https://catalogos.conae.gov.ar/catalogo/catalogoSatSaocom.html` `2026-12-31T00:41:14Z` HTTP `200`. PDF de términos enlazado `2026-12-31T00:43:31Z` HTTP `404` (SHA-256 `f968b21b435bccedb16f08ee0ac6f1785a470a6bb08d86b4d0c8657a6e92a1ce`).
 - **Estado:** Pendiente de solicitud.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** insumo citado en `DP-015`; antes de registrarse, solicitar copia pública de términos/licencia a `atencion.usuario@conae.gov.ar` y revisión legal. Si la licencia es incompatible, aplicar alternativa Sentinel-1 (también pendiente de registro) o degradar calibración con etiqueta visible (`ADR-007`).
 
 #### `GL-SENTINEL-1` — Copernicus Sentinel-1 (CDSE)
@@ -724,6 +762,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (Sentinel Data); requiere revisión legal para metadatos/portal.
 - **Evidencia:** STAC `https://catalogue.dataspace.copernicus.eu/stac/collections` — `2026-12-31T00:41:01Z`, HTTP `200`, SHA-256 `4c686713ce78cf392e5c591012b027e3c82e6ae49d8acad8f5e248a693906ea3`; OData `https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$top=1` `2026-12-31T00:41:02Z` HTTP `200` (SHA-256 `70bb464c3d8afffb...`). T&C `https://dataspace.copernicus.eu/terms-and-conditions` `2026-12-31T00:42:23Z` HTTP `200` (SHA-256 `85e2e5a69dbb8db7...`; §4: "To access Earth observation data... users need to register"). Legal Notice PDF `https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice` `2026-12-31T00:43:26Z` HTTP `200` (SHA-256 `fa2955ff48a1d82e...`). Registro docs `https://documentation.dataspace.copernicus.eu/Registration.html` `2026-12-31T00:46:46Z` HTTP `200` (SHA-256 `94100ddcd91ecb2a...`).
 - **Estado:** Pendiente de solicitud.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** no se creó cuenta. `DP-015` depende de Sentinel-1/SAOCOM; priorizar solicitud de cuenta gratuita CDSE y revisión legal de términos; verificar cuota.
 
 #### `GL-SENTINEL-2` — Copernicus Sentinel-2 (CDSE)
@@ -745,6 +784,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (Sentinel Data); revisión legal de portal.
 - **Evidencia:** mismas fuentes CDSE verificadas para Sentinel-1 (`2026-12-31T00:41:01Z` STAC HTTP 200 SHA-256 `4c686713...`; `2026-12-31T00:42:23Z` T&C 200; `2026-12-31T00:43:26Z` Legal Notice 200; `2026-12-31T00:46:46Z` Registration docs 200).
 - **Estado:** Pendiente de solicitud.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** menos prioritario que Sentinel-1 para inundación bajo nubes; incluir si se validan espejos de agua/cobertura (`SPIKE-09` puede proponer alternativas abiertas).
 
 #### `GL-NASA-GPM-IMERG` — NASA GPM / IMERG (GES DISC, Giovanni)
@@ -766,6 +806,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (datos abiertos gratuitos con citación; sin licencia CC formal).
 - **Evidencia:** GPM IMERG `https://gpm.nasa.gov/data/imerg` — `2026-12-31T00:40:53Z`, HTTP `200`, SHA-256 `68b18e3586284bf0c77962a0ebd4ec028a8c8785589ed65aa911009ebbf9fedd`; cita: "Register for free with NASA Earthdata to view and analyze larger datasets". Política GPM `https://gpm.nasa.gov/data/policy` `2026-12-31T00:43:31Z` HTTP `200` (SHA-256 `468419b561f83ea4...`; "GPM and TRMM data are freely available at all levels..."). CMR metadata `2026-12-31T00:40:55Z` HTTP `200` (SHA-256 `767dba88f36c23a9...`); registro `https://urs.earthdata.nasa.gov/users/new` `2026-12-31T00:43:32Z` HTTP `200` (SHA-256 `fa1b4ece805ac9b4...`).
 - **Estado:** Pendiente de solicitud.
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** `SPIKE-02` dejó GPM/CHIRPS como `Exploratoria`; CHIRPS ya está activa; GPM requiere cuenta Earthdata (no creada). Sitios NASA Earthdata devolvieron 403 a curl (Cloudflare) en algunas rutas; sin bypass.
 
 #### `GL-GOOGLE-FLOOD` — Google Flood Forecasting API / Flood Hub
@@ -787,6 +828,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (CC-BY-4.0; aprobación y términos del piloto).
 - **Evidencia:** página de desarrolladores `https://developers.google.com/flood-forecasting` — `2026-12-31T00:41:14Z`, HTTP `200`, SHA-256 `9a53b0edf438eb947cbd52a62bd243aede3361b58695d28c0d1faa4d8afac53d`; cita: "The data exposed by this API is under the CC BY 4.0 license and offered at no charge" y "fill out the waitlist form". Formulario de lista de espera `2026-12-31T00:44:57Z` HTTP `200` (SHA-256 `1100b26acf67d909...`); Flood Hub `https://sites.research.google/floods/` `2026-12-31T00:41:15Z` HTTP `200`.
 - **Estado:** Pendiente de solicitud.
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** no completar formulario ni crear cuentas sin HITL. No es fuente primaria indispensable; GloFAS cubre pronóstico hidrológico con licencia Copernicus.
 
 #### `CAND-02` — ICAA Corrientes — Estaciones hidro-meteorológicas
@@ -808,6 +850,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal / posible duplicación de fuente existente.
 - **Evidencia:** https://icaa.gov.ar/instructivo-acceso-estacion-icaa/ (`200`, `2026-12-31T00:41:18Z`, `sha256:28c125bf14ab`): “Hacé clic en una estación para ver sus datos en tiempo real, los últimos registros y los datos históricos. Fuente: Sistema Nacional de Información Hídrica…”; https://icaa.gov.ar/ (`200`, `2026-12-31T00:46:48Z`, `sha256:64172bd5a337`): enlace “Acceso a Estación Meteorológica ICAA / MONITOREO ESTACIONES Y RADARES”; `https://icaa.gov.ar/hidrometeorologia/altura-de-los-rios/` devolvió `404` en la ventana.
 - **Estado:** **Pendiente de solicitud** (confirmar licencia y valor propio; no usar como fuente nueva hasta aclarar duplicación).
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** utilidad principal como gateway provincial y para la estación ICAA/alerta local; la mayoría de series ya están en SNIH. Próximo paso: consultar a ICAA sobre licencia de sus propios registros e informes; si no aporta datos propios, no sumar a línea base para evitar doble conteo.
 
 #### `CAND-03` — IDESF Santa Fe — Situación hídrica, WMS y partes de altura
@@ -829,6 +872,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal; solicitar términos y autorización.
 - **Evidencia:** https://www.santafe.gob.ar/idesf/geoportal/paginas/situacion-hidrica (`200`, `2026-12-31T00:41:20Z`, `sha256:52dd7531221b`): “Partes de alturas del Río Paraná… Histórico 2009-2024”; WMS (`200`, `2026-12-31T00:41:20Z`, `sha256:81cb01c06701`): capas `areas_de_riesgo_hidrico`, `saguas_trazas_defensas`, `saguas_estaciones_bombeo`; XLS de partes 01-2024 (`200`, `2026-12-31T00:44:25Z`, `sha256:189e72a781fa`, `application/vnd.ms-excel`); contacto (`200`, `2026-12-31T00:50:47Z`, `sha256:7afab6fb2827`): “E-mail: idesf@santafe.gov.ar”.
 - **Estado:** **Pendiente de solicitud** (confirmar licencia y autorización; WMS/XLS técnicamente accesibles).
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** útil para validación de alturas del Paraná/Salado y capas de defensas/riesgo; no cubre la cuenca piloto chaqueña pero sí aguas arriba/delta. Próximo paso: pedir por correo términos de uso de WMS y XLS; no usar hasta respuesta.
 
 #### `CAND-05` — INTA — SIGA (Sistema de Información y Gestión Agrometeorológica)
@@ -850,6 +894,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal; probablemente compatible con atribución si INTA confirma.
 - **Evidencia:** https://siga.inta.gob.ar/ (`200`, `2026-12-31T00:41:23Z`, `sha256:dbba70769967`): “SIGA - Sistema de Información y Gestión Agrometeorológica”; https://www.argentina.gob.ar/informacion-agroclimatica (`200`, `2026-12-31T00:41:23Z`, `sha256:086af7a9b747`): “Todos los datos son de libre descarga y se pueden consultar de manera permanente”; https://www.argentina.gob.ar/inta/contacto (`200`, `2026-12-31T01:00:16Z`, `sha256:a0e84b07aa20`; redirige a `https://atencionciudadana.inta.gob.ar/`): “Contacto… Completá el formulario…”.
 - **Estado:** **Pendiente de solicitud** (confirmar licencia de datos y formato/API).
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** complemento útil de lluvia local (especialmente Chaco/Corrientes); menor prioridad que CEDEI/APA por falta de licencia y API claros. Próximo paso: pedir términos de reutilización y especificación de descarga/API.
 
 #### `CAND-06` — Defensa Civil Chaco
@@ -871,6 +916,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal; actualmente no hay datos reutilizables verificados.
 - **Evidencia:** https://mapadelestado.chaco.gob.ar/dependencia/ver/279 (`200`, `2026-12-31T00:41:25Z`, `sha256:7dc944e78b8b`): acciones incluyen “Diseñar subsistemas y redes de información de alerta y alarma”; https://tramites.chaco.gob.ar/tramite/Gobierno-Abierto-Acceso-a-la-Informacion-Publica-Ley-2486-A (`200`, `2026-12-31T00:41:25Z`, `sha256:7924ee5ec68b`): formulario de solicitud de información pública.
 - **Estado:** **Pendiente de solicitud** (solicitar feed/archivo de alertas y términos; sin datos estructurados actuales).
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** relevante por `RF-09`/`RF-26` y aviso oficial, pero el valor como fuente de datos es bajo hasta que exista catálogo/API. Próximo paso: pedido de acceso a la información sobre alertas emitidas, formato y licencia; si no hay datos, no incorporar.
 
 #### `CAND-08` — INMET Brasil — Dados Históricos y WIS2
@@ -892,6 +938,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal; posible incompatibilidad por cláusula `ND` si cubre datos; pendiente de aclaración.
 - **Evidencia:** https://portal.inmet.gov.br/dadoshistoricos (`200`, `2026-12-31T00:41:48Z`, `sha256:a9e0cc8c604d`): “DADOS HISTÓRICOS ANUAIS… ANO 2000 (AUTOMÁTICA)…”; https://www.gov.br/agricultura/pt-br/assuntos/inmet (`200`, `2026-12-31T00:49:51Z`, `sha256:7d43303a5a52`): pie “Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada”; WIS2 (`000`, timeout `2026-12-31T00:42:08Z` y `2026-12-31T00:44:56Z`); https://portal.inmet.gov.br/fale-conosco (`200`, `2026-12-31T01:07:50Z`, `sha256:c7d508940451`): “Informações Gerais… inmet@inmet.gov.br… Solicitação de acesso a API… api@inmet.gov.br… FALA.BR”; https://portal.inmet.gov.br/informacao (`200`, `2026-12-31T01:07:51Z`, `sha256:28a59f23d45d`): “Acesso à Informação”.
 - **Estado:** **Pendiente de solicitud** (aclarar licencia de datos y condiciones de API/WIS2).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** datos brasileños de lluvia/estado atmosférico muy útiles para cuenca alta; el bloqueo legal (`ND` y ambigüedad) prima sobre la utilidad. Próximo paso: consulta formal a INMET sobre licencia de observaciones y acceso API/WIS2; no usar ZIP ni API en exportaciones hasta respuesta.
 
 #### `CAND-09` — CEMADEN Brasil — Plataforma de Entrega de Dados (PED)
@@ -913,6 +960,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal; riesgo de incompatibilidad por `ND` y ambigüedad de licencia de datos.
 - **Evidencia:** https://sws.cemaden.gov.br/PED/api/ui/ (`200`, `2026-12-31T00:42:10Z`, `sha256:c230a44dc064`); https://sws.cemaden.gov.br/PED/api/ui/swagger.json (`200`, `2026-12-31T00:49:51Z`, `sha256:f42594ca03e0`): 15 paths con parámetro `token`; https://www.gov.br/cemaden/pt-br (`200`, `2026-12-31T00:42:11Z`, `sha256:dc1afcece1fd`): pie CC BY-ND 3.0.
 - **Estado:** **Pendiente de solicitud** (registro PED y aclaración de licencia; no usar hasta autorización).
+- **Modo de consumo:** `API/OGC`.
 - **Observaciones:** relevante para lluvia intensa/alertas en cuenca alta brasileña; el sitio `ND` y la falta de licencia de datos clara son bloqueantes. Próximo paso: LAI/consulta a CEMADEN sobre licencia de observaciones y condiciones PED; no crear cuenta en el spike.
 
 #### `CAND-12` — DMH Paraguay — Nivel del Río
@@ -934,6 +982,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal; licencia no verificada.
 - **Evidencia:** https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php (`200`, `2026-12-31T00:42:15Z`, `sha256:9700787b96ce`): tabla “ESTACIONES CONVENCIONALES… NIVEL DEL DÍA… VARIACIÓN DIARIA”; https://www.meteorologia.gov.py/servicio-publico/ (`200`, `2026-12-31T00:42:16Z`, `sha256:d655d42c41d7`): “Tasas y tarifas vigentes… Decreto nº 8.701/2012” y correos de contacto.
 - **Estado:** **Pendiente de solicitud** (licencia y acceso sistemático a series históricas).
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** clave para estaciones del río Paraguay y afluentes aguas arriba; tablas actuales útiles para seguimiento manual, pero PAMPI requiere autorización/licencia para ingesta automatizada y exportación. Próximo paso: solicitar condiciones de uso/reutilización y presupuesto de series si aplica.
 
 #### `CAND-13` — SIAGUAPY / MADES Paraguay — Monitoreo de cuencas y alertas
@@ -955,6 +1004,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** **requiere revisión legal / no verificable**; no afirmar compatibilidad hasta confirmar licencia.
 - **Evidencia:** https://siaguapy.mades.gov.py/monitoreo-cuencas-y-acuiferos?tipo=convencional (`200`, `2026-12-31T00:42:17Z`, `sha256:001ab08f0a7a`): “Estaciones Convencionales de Monitoreo… historial completo de la estación”; https://www.paraguay.gov.py/datos-abiertos/licencias (`200`, `2026-12-31T00:42:17Z`, `sha256:8df99e9984fa`; SPA sin texto de licencia; raw `3.400 B`, `1.548 B` transferidos comprimidos, mismo hash); evidencia cruda en `/tmp/opencode/spike-09/raw/f13_siaguapy_lic.body`.
 - **Estado:** **Pendiente de solicitud** (confirmar licencia oficial y permisos con MADES; degradada desde blanca condicional).
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** fuente muy relevante para aguas arriba del Paraguay/Pilcomayo y alertas; sin API documentada, integrar por HTML requiere parser robusto y caché. La licencia no es verificable en scratch, por lo que permanece pendiente; próximo paso: solicitud a MADES y captura/render de la licencia oficial antes de auditoría/merge.
 
 #### `CAND-14` — SENAMHI Bolivia — Niveles y datos hidrometeorológicos
@@ -976,6 +1026,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal; pendiente de autorización.
 - **Evidencia:** https://senamhi.gob.bo/hidrologia/rhidrologico (`200`, `2026-12-31T00:42:21Z`, `sha256:148b96ce9be3`): reportes `REPORTE_DE_NIVELES_..._SENAMHI.pdf`; https://senamhi.gob.bo/contacto (`200`, `2026-12-31T00:42:23Z`, `sha256:5b6f54056b23`): “Toda solicitud debe ser de manera física y presencial…”; modalidades “PROFORMA DE DATOS HISTÓRICO” y “COMPRA DE DATOS HISTÓRICOS”.
 - **Estado:** **Pendiente de solicitud** (autorización/licencia y acceso a series).
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** relevante para el sistema Pilcomayo/Bermejo; el acceso presencial y el pago complican la austeridad operativa (`RNF-03`) y la reproducibilidad comunitaria (`RD-04`). Próximo paso: consultar si existen convenios/API para investigación y licencia de redistribución.
 
 #### `CAND-15` — EBY — Entidad Binacional Yacyretá
@@ -997,6 +1048,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal.
 - **Evidencia:** https://www.eby.gov.py/category/nivelembalse/ (`200`, `2026-12-31T00:42:25Z`, `sha256:796fc33ff0bd`): “Nivel del Embalse… Informe Situación Operativa Embalse… Niveles y Caudales”; https://www.eby.gov.py/oficina-de-acceso-a-la-informacion-publica-eby/ (`200`, `2026-12-31T00:42:27Z`, `sha256:6559d4f488bf`): “Oficina de Acceso a la Información Pública – EBY… Contactos”.
 - **Estado:** **Pendiente de solicitud** (licencia y acceso estructurado a series).
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** alta utilidad hidrológica para el tramo aguas arriba inmediato de la cuenca piloto (Yacyretá-Ituzaingó). Próximo paso: pedir por OAIP/correo serie histórica de niveles/caudales y términos de reutilización; si no hay licencia abierta, usar solo como referencia interna/no exportable.
 
 #### `CAND-16` — Itaipú Binacional — Hidrología y estaciones
@@ -1018,6 +1070,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal.
 - **Evidencia:** https://www.itaipu.gov.py/energia/embalse/hidrologia (`200`, `2026-12-31T00:42:27Z`, `sha256:024fb1d81b91`): “cerca de 40 estações automáticas… Sistema de Telemetría Hidrometeorológica (STH)”; https://www.itaipu.gov.br/energia/reservatorio/hidrologia/estacoes (`200`, `2026-12-31T00:42:31Z`, `sha256:3db803f0c31a`): “vazões diárias das estações”; https://www.itaipu.gov.br/contatos/ouvidoria (`200`, `2026-12-31T00:44:58Z`, `sha256:9b2904845681`): “Requisição de Dados Técnicos… formulário”.
 - **Estado:** **Pendiente de solicitud** (licencia y serie estructurada por convenio).
+- **Modo de consumo:** `HTML/SPA`.
 - **Observaciones:** fuente clave para el régimen de crecidas del alto Paraná y embalse de Itaipú; baja frecuencia de publicación estructurada y licencia incierta. Próximo paso: solicitar por Ouvidoria acceso a series y términos; evaluar utilidad como pronóstico externo (`RF-02`/`RF-09`).
 
 #### `CAND-17` — Comisión Trinacional para el Desarrollo de la Cuenca del Río Pilcomayo
@@ -1039,6 +1092,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal.
 - **Evidencia:** https://www.pilcomayo.net/index.php?id_sysport01=4 (`200`, `2026-12-31T00:45:01Z`, `sha256:ee25769b1bb0`): descripción de hidrología y red; https://www.pilcomayo.net/informaciondisponible (`200`, `2026-12-31T00:45:01Z`, `sha256:477559eb69da`): “Información disponible”; https://www.pilcomayo.net/hidrometeorologia/descargas (`200`, `2026-12-31T00:49:48Z`, `sha256:6552af7a207b`): “Para tener acceso a los datos de esta sección y sus reportes, deben iniciar sesión o registrarse”; https://www.pilcomayo.net/estaciones/hidrometricas (`200`, `2026-12-31T00:42:35Z`, `sha256:abbdcd65dfb8`): listado de estaciones 2012–2026.
 - **Estado:** **Pendiente de solicitud** (registro y confirmación de licencia).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** relevante para el aporte del Pilcomayo al río Paraguay y para eventos de crecida en la cuenca baja; el valor operativo depende de obtener acceso a series y permiso. Próximo paso: consultar a CTN por condiciones de uso y API/series sin registro manual; no crear cuenta en el spike.
 
 #### `CAND-23` — Copernicus GFM — Global Flood Monitoring
@@ -1060,6 +1114,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (CEMS/citación), pendiente de confirmación legal y registro.
 - **Evidencia:** https://extwiki.eodc.eu/GFM/PUM/DataAccess/WebApp (`200`, `2026-12-31T00:43:12Z`, `sha256:2f089ce9a887`): “Registered users… Other users are required to select Register…” y “tokens… valid for the next 5 hours”; Swagger (`200`, `2026-12-31T00:49:46Z`, `sha256:f50206c2cf74`): 71 paths con encabezado `Authorization`; STAC (`200`, `2026-12-31T00:43:13Z`, `sha256:c8f492a51071`); servicios (`200`, `2026-12-31T00:49:44Z`, `sha256:adb568437ef0`).
 - **Estado:** **Pendiente de solicitud** (registro gratuito/token y confirmación de términos).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** muy relevante para `DP-015`/manchas SAR y `RF-14`; reemplaza o complementa DFO/CONAE. Próximo paso: evaluar registro institucional y términos; mientras tanto usar STAC/WMS público solo si no requiere token y está permitido.
 
 #### `CAND-25` — MERIT DEM / MERIT Hydro
@@ -1081,6 +1136,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** **no compatible directo con `Apache-2.0` + `CC-BY-4.0` para bases derivadas:** `CC BY-NC` es incompatible con CC-BY abierto; `ODbL` exige liberar la base derivada bajo ODbL, no solo CC-BY-4.0. Requiere revisión legal/condicional, liberación ODbL separada o exclusión.
 - **Evidencia:** https://global-hydrodynamics.github.io/MERIT_DEM/ (`200`, `2026-12-31T00:43:14Z`, `sha256:c0933406e48a`): “Register via the Google Form (license agreement)… password…”; “dual-license scheme: CC BY-NC 4.0 / ODbL 1.0… derived datasets… ODbL”; https://hydro.iis.u-tokyo.ac.jp/~yamadai/MERIT_Hydro/ redirigido a portada del laboratorio (`200`).
 - **Estado:** **Pendiente de solicitud** (registro y revisión de licencia; no usar aún).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** alternativa a Copernicus DEM/Mapzen para llanura chaqueña y HAND; el share-alike de `ODbL` impide asumir compatibilidad directa con la licencia única `CC-BY-4.0` para bases derivadas. Próximo paso: consultar con asesoría legal si se libera base derivada ODbL separada o se excluye el dataset; si no, descartar para producción.
 
 #### `CAND-28` — NOAA CPC — Global Unified Gauge-Based Analysis of Daily Precipitation
@@ -1102,6 +1158,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** requiere revisión legal/confirmación de términos; sin licencia verificada en la ventana.
 - **Evidencia:** https://psl.noaa.gov/data/gridded/data.cpc.globalprecip.html (`200`, `2026-12-31T00:43:19Z`, `sha256:e83782167f78`): “CPC 0.5x0.5 Global Daily Unified Gauge-Based Analysis of Precipitation”; el HTML crudo no contiene una cláusula de restricciones/licencia verificable; THREDDS (`000`, timeout en la ventana).
 - **Estado:** **Pendiente de solicitud** (confirmar términos/licencia y acceso THREDDS; degradada desde blanca condicional).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** complemento histórico/validación de lluvia diaria, no NRT fino; baja resolución para cuenca piloto. Degradada a pendiente porque los términos no son verificables en el HTML crudo; próximo paso: confirmar licencia/términos con NOAA y reintentar THREDDS desde red de PAMPI.
 
 #### `CAND-29` — ECMWF ERA5 / Climate Data Store (CDS)
@@ -1123,6 +1180,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (CC-BY-4.0 y registro).
 - **Evidencia:** https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview (`200`, `2026-12-31T00:43:21Z`, `sha256:3df959d43be9`): JSON-LD `"license":"https://spdx.org/licenses/CC-BY-4.0"`, `"conditionsOfAccess":"Free access upon acceptance of applicable licences"`; términos (`200`, `2026-12-31T00:43:22Z`, `sha256:4a479a113121`): “Download of Content requires prior registration”.
 - **Estado:** **Pendiente de solicitud** (registro gratuito y aceptación de licencia).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** valioso para climatología/anomalías y entrenamiento/validación de modelos (`RF-12`, `DP-010`), no para operación NRT sin registro. Próximo paso: evaluar si PAMPI crea cuenta institucional/API key en Fase 1 con gestión de secretos; no en este spike.
 
 #### `CAND-31` — Landsat / USGS
@@ -1144,6 +1202,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible (dominio público; atribución solicitada).
 - **Evidencia:** https://www.usgs.gov/landsat-missions/landsat-data-access (`200`, `2026-12-31T00:43:28Z`, `sha256:a4faad2e2f59`): EarthExplorer, M2M API, ERS account; https://www.usgs.gov/faqs/are-landsat-data-cloud-still-considered-be-within-public-domain (`200`, `2026-12-31T00:43:32Z`, `sha256:78edfb28c318`): “public domain… Permission is not required… There are no restrictions on Landsat data… used or redistributed as desired”; https://ers.cr.usgs.gov/ (`200`, `2026-12-31T00:50:47Z`, `sha256:7af4f74b54fc`): login/registro.
 - **Estado:** **Pendiente de solicitud** (registro gratuito ERS para descarga).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** complementa Sentinel-2/DFO para evidencia óptica; no reemplaza SAR en crecidas nubosas. Próximo paso: evaluar cuenta ERS institucional y escenas de la cuenca piloto; si no se obtiene cuenta, queda pendiente.
 
 #### `CAND-32` — NASADEM
@@ -1165,6 +1224,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible (CC0/dominio público) sujeto a registro.
 - **Evidencia:** https://forum.earthdata.nasa.gov/viewtopic.php?t=5421 (`200`, `2026-12-31T00:50:45Z`, `sha256:4c6acbdf3ae5`): “LP DAAC distributes NASADEM… public domain (CC0)… no restrictions on reuse, sale, or redistribution”; https://search.earthdata.nasa.gov/search?q=NASADEM_HGT (`200`, `2026-12-31T00:46:07Z`, `sha256:c2c52b5e6aeb`); catálogo Earthdata (`403`, `2026-12-31T00:46:07Z`, `sha256:dcb4c2de3745`); LP DAAC (`503`, `2026-12-31T00:43:53Z`, `sha256:b429e25e7813`).
 - **Estado:** **Pendiente de solicitud** (registro Earthdata y verificación de ficha oficial).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** alternativa a Copernicus DEM para contraste/validación; la inestabilidad HTTP de esta ventana y el registro impiden verificarlo como acceso directo. Próximo paso: reintentar ficha LP DAAC y evaluar si aporta frente a Copernicus DEM ya existente; no duplicar si no hay valor.
 
 #### `CAND-33` — ALOS World 3D — AW3D30
@@ -1186,6 +1246,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (atribución y notificación previa); revisar si exportaciones derivadas requieren avisos.
 - **Evidencia:** https://eolp.jaxa.jp/research/ALOS_Global_DSM_dataset.html (`200`, `2026-12-31T00:46:09Z`, `sha256:eb5acc916a12`): “Access Constraints: No constraints but users need to be registered… to download files”; https://earth.jaxa.jp/en/data/policy/ (`200`, `2026-12-31T00:46:10Z`, `sha256:771557605668`): “Commercial purposes use… without a fee; however, the user needs to notify JAXA thereof in advance”; página principal AW3D30 (`301` a `https://earth.jaxa.jp/service-status/`, `2026-12-31T00:43:54Z`).
 - **Estado:** **Pendiente de solicitud** (registro JAXA y verificación de página principal/condiciones).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** alternativa de DEM de alta resolución; útil si Copernicus DEM/MERIT no cubren bien llanuras, pero el registro y el sitio en mantenimiento complican la reproducibilidad. Próximo paso: reintentar página y evaluar registro institucional/notificación comercial.
 
 #### `CAND-34` — NASA VIIRS NRT Flood Product (VCDWD)
@@ -1207,6 +1268,7 @@
 - **Compatibilidad PAMPI (`Apache-2.0` + `CC-BY-4.0`):** compatible con condiciones (NASA abierto, registro); confirmar licencia específica.
 - **Evidencia:** https://www.earthdata.nasa.gov/data/instruments/viirs/near-real-time-data/nrt-global-flood-products (`403`, `2026-12-31T00:43:56Z`, `sha256:a2ed9de223f5`); archivo NRT (`200`, `2026-12-31T00:46:12Z`, `sha256:a98f8ed619ff`): “wget… --header ‘Authorization: Bearer INSERT_EDL_TOKEN_HERE’”, “Sign In”, “Delivery of new science data from the Terra satellite ceased on December 1, 2026”; registro Earthdata (`200`, `2026-12-31T00:46:13Z`, `sha256:71c473f7b223`).
 - **Estado:** **Pendiente de solicitud** (registro Earthdata/token y verificación de licencia/ficha; no usar en exportación aún).
+- **Modo de consumo:** `ARCHIVO`.
 - **Observaciones:** evidencia óptica complementaria a SAR (`DP-015`), pero nubes y registro limitan utilidad; la página NRT solo acredita el cese de datos Terra (`2026-12-01`) y recomienda alternativas, no el estado formal de MODIS. Próximo paso: verificar ficha VCDWD y términos; evaluar si Sentinel-1/GFM/DFO ya cubren la necesidad sin sumar otra cuenta.
 
 ### Plataformas
