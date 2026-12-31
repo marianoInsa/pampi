@@ -1,6 +1,8 @@
 # Lista Blanca de Fuentes — PAMPI
 
 > Registro canónico de fuentes **clasificadas** para PAMPI; solo las fuentes en **Lista blanca activa** y la excepción documentada `GL-OPENMETEO-FLOOD` quedan habilitadas por defecto (con sus condiciones de licencia/atribución). Consolidado de `SPIKE-08` (`KB-043`) + `SPIKE-09` (`KB-044`) al `2026-12-31 UTC`; QA `APROBADO` y `security-governance-auditor` `NO BLOQUEA`; **pendiente aprobación HITL**. No sustituye un dictamen legal externo. Evidencia cruda no versionada en `/tmp/opencode/spike-08/` y `/tmp/opencode/spike-09/`. Los 3 duplicados (`AR-APA-CHACO`, `GL-CEMS-EMS`, `GL-OSM`) fueron absorbidos con la evidencia de `SPIKE-09` sin crear IDs nuevos.
+>
+> **Verificación autónoma 2026-12-31:** 17 fuentes en núcleo autoverificado (9 activas + 8 condicionales sin bloqueo externo obligatorio) y 35 con acción/decisión del usuario. Resultado por fuente, evidencia y pasos delegados en [FUENTES_VERIFICACION.md](FUENTES_VERIFICACION.md).
 
 ## Criterios de inclusión
 
