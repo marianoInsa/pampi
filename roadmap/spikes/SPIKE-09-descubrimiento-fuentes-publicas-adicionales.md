@@ -6,7 +6,7 @@
 | **Tarjeta Kanban** | `KB-044` |
 | **Título** | Descubrimiento, acceso público y clasificación de nuevas fuentes |
 | **Time-box** | `3 días` |
-| **Estado** | `En Investigación` |
+| **Estado** | `En Revisión / QA` (QA aprobado; auditoría `NO BLOQUEA`; pendiente aprobación HITL) |
 | **ADRs / salidas** | No genera ADR; entrega `docs/FUENTES_CANDIDATAS.md` para merge a listas canónicas con HITL |
 
 ---
@@ -76,14 +76,14 @@
 - [x] Cada candidata nueva con ficha completa, evidencia, licencia, acceso y medio de solicitud (`31` fichas; correcciones de follow-up aplicadas; revisión QA/auditoría pendiente).
 - [x] Propuestas blancas, pendientes y negras separadas con justificación.
 - [x] Descartadas con motivo, evidencia y condición de reevaluación.
-- [ ] Revisión de `security-governance-auditor` y entrega para merge/HITL.
-- [ ] Aprobación HITL del propietario humano y merge a listas canónicas (`FUENTES_LISTA_BLANCA.md` / `FUENTES_LISTA_NEGRA.md`).
+- [x] Revisión de `security-governance-auditor` y QA completados (`NO BLOQUEA` / `APROBADO`); 31 fuentes y 3 duplicados consolidados en `FUENTES_LISTA_BLANCA.md` / `FUENTES_LISTA_NEGRA.md`.
+- [ ] Aprobación HITL del propietario humano de las listas canónicas consolidadas.
 
 ---
 
 ## 9. Hallazgos y Resultado de la Investigación (`2026-12-31`)
 
-> Borrador de cierre para auditoría y HITL. Este spike no editó `docs/FUENTES_DE_DATOS.md`, `docs/FUENTES_LISTA_BLANCA.md`, `docs/FUENTES_LISTA_NEGRA.md`, tablero, decisiones ni ADR. Estado del spike: `En Investigación` hasta revisión y aprobación humana.
+> Borrador de cierre para auditoría y HITL. El spike no editó directamente `docs/FUENTES_DE_DATOS.md`, `docs/FUENTES_LISTA_BLANCA.md`, `docs/FUENTES_LISTA_NEGRA.md`, tablero, decisiones ni ADR; el orquestador consolidó después sus 31 fuentes y 3 duplicados en las listas canónicas. Estado del spike: `En Revisión / QA` hasta aprobación humana.
 
 ### 9.1 Resumen de la corrida
 

@@ -6,7 +6,7 @@
 | **Tarjeta Kanban** | `KB-043` |
 | **Título** | Verificación legal, acceso público y clasificación de fuentes existentes |
 | **Time-box** | `2 días` |
-| **Estado** | `En Investigación` |
+| **Estado** | `En Revisión / QA` (QA aprobado; auditoría `NO BLOQUEA`; pendiente aprobación HITL) |
 | **ADRs / salidas** | No genera ADR; entrega listas blanca/negra, evidencia y actualiza `KB-009`/`DP-002` para HITL |
 
 ---
@@ -114,4 +114,5 @@ Inventario consolidado sin duplicados (25 fuentes + 1 plataforma): `INA SIyAH/Ge
 - [x] Cada fuente tiene ficha completa con evidencia, licencia, acceso y medio de solicitud.
 - [x] Fuentes sin acceso/canal/licencia justificadas en lista negra con condición de reevaluación.
 - [x] `docs/FUENTES_DE_DATOS.md`, lista blanca y lista negra actualizados.
-- [ ] Revisión de `security-governance-auditor` y aprobación HITL registradas.
+- [x] Revisión de `security-governance-auditor` y QA completados (`NO BLOQUEA` / `APROBADO`, sin hallazgos 🔴).
+- [ ] Aprobación HITL de las listas canónicas registrada.

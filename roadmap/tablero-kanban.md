@@ -10,9 +10,9 @@
 | Columna | WIP Actual | WIP Máximo | Estado |
 | --- | ---: | ---: | --- |
 | **Ready / Refinado** | 0 | 4 | Disponible |
-| **En Investigación (Spikes)** | 2 | 2 | Ocupado (`KB-043`, `KB-044`) |
+| **En Investigación (Spikes)** | 0 | 2 | Disponible |
 | **En Progreso** | 0 | 2 | Disponible (bloqueado hasta Gate Arquitectónico para Fase 1+) |
-| **En Revisión / QA** | 0 | 2 | Disponible |
+| **En Revisión / QA** | 2 | 2 | Ocupado (`KB-043`, `KB-044`; pendiente HITL) |
 | **Bloqueado** | 0 | Alerta >48h | Limpio |
 | **Hecho (Done)** | 4 | — | `KB-001`, `KB-002`, `KB-003`, `KB-007` |
 
@@ -26,12 +26,11 @@
 
 ---
 
-## En Investigación (Spikes) (WIP: 2/2)
+## En Investigación (Spikes) (WIP: 0/2)
 
 | ID | Título | Fase | Clase | Referencia |
 | --- | --- | --- | --- | --- |
-| **KB-043** | Ejecutar `SPIKE-08`: Verificación legal y lista blanca de fuentes existentes | Fase 0 | `Spike` | [SPIKE-08](spikes/SPIKE-08-verificacion-legal-fuentes-existentes.md) |
-| **KB-044** | Ejecutar `SPIKE-09`: Descubrimiento de fuentes públicas adicionales | Fase 0 | `Spike` | [SPIKE-09](spikes/SPIKE-09-descubrimiento-fuentes-publicas-adicionales.md) |
+| — | *(Vacío)* | — | — | — |
 
 ---
 
@@ -43,11 +42,12 @@
 
 ---
 
-## En Revisión / QA (WIP: 0/2)
+## En Revisión / QA (WIP: 2/2)
 
 | ID | Título | Fase | Clase | Referencia |
 | --- | --- | --- | --- | --- |
-| — | *(Vacío)* | — | — | — |
+| **KB-043** | Ejecutar `SPIKE-08`: Verificación legal y lista blanca de fuentes existentes | Fase 0 | `Spike` | [SPIKE-08](spikes/SPIKE-08-verificacion-legal-fuentes-existentes.md) |
+| **KB-044** | Ejecutar `SPIKE-09`: Descubrimiento de fuentes públicas adicionales | Fase 0 | `Spike` | [SPIKE-09](spikes/SPIKE-09-descubrimiento-fuentes-publicas-adicionales.md) |
 
 ---
 
