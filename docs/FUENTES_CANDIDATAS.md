@@ -1,6 +1,6 @@
 # Fuentes Candidatas — `SPIKE-09`
 
-> **Estado:** borrador de investigación para auditoría (`security-governance-auditor`) y aprobación HITL. Este documento **no modifica** `docs/FUENTES_DE_DATOS.md`, `docs/FUENTES_LISTA_BLANCA.md` ni `docs/FUENTES_LISTA_NEGRA.md`.
+> **Estado:** consolidado en `docs/FUENTES_LISTA_BLANCA.md` y `docs/FUENTES_LISTA_NEGRA.md` al `2026-12-31 UTC`; se conserva como anexo de evidencia de `SPIKE-09` (`KB-044`). QA `APROBADO` y `security-governance-auditor` `NO BLOQUEA`; pendiente aprobación HITL de las listas canónicas.
 >
 > **Alcance:** descubrimiento de fuentes adicionales para PAMPI (`RD-01`, `RD-02`, `RD-04`; `RF-01..04`, `RF-09`; `RNF-07`, `RNF-10`, `RNF-16`, `RNF-18`; `DP-001`, `DP-002`, `DP-003`, `DP-015`). Evaluación documental y HTTP anónima; **no es dictamen legal externo**. Las dudas de licencia o términos quedan condicionales/pendientes.
 >
@@ -113,15 +113,15 @@ No se cuentan como candidatas nuevas por estar ya en [FUENTES_DE_DATOS.md](FUENT
 
 ---
 
-## Duplicados a fusionar con evidencia (no cuentan como nuevas)
+## Duplicados fusionados con evidencia (no cuentan como nuevas)
 
-> Estas fuentes ya están identificadas en `SPIKE-08` / listas canónicas. No se crean IDs nuevos; se retiran del conteo de fuentes nuevas y HITL/merge debe resolver la clasificación canónica.
+> Estas fuentes ya estaban identificadas en `SPIKE-08` / listas canónicas. No se crearon IDs nuevos; se retiraron del conteo de fuentes nuevas y su evidencia se incorporó a las fichas canónicas. La aprobación final queda sujeta a HITL.
 
-| ID canónico | Fuente | Clasificación canónica | Propuesta previa de candidata | Discrepancia / acción |
+| ID canónico | Fuente | Clasificación canónica final | Propuesta previa de candidata | Resolución de merge |
 | --- | --- | --- | --- | --- |
-| `AR-APA-CHACO` | APA Chaco — Mapa Hidrometeorológico | Lista blanca condicional | Pendiente de solicitud | Discrepancia condicional vs pendiente; la ficha previa se retira. HITL/merge decide; evidencia de endpoints públicos y licencia no explícita. |
-| `GL-CEMS-EMS` | Copernicus EMS — On-Demand Mapping | Lista blanca activa | Lista blanca condicional | Discrepancia activa vs condicional por citación/activaciones restringidas; la ficha previa se retira. HITL/merge decide. |
-| `GL-OSM` | OpenStreetMap / Overpass API | Lista blanca condicional | Lista blanca condicional | Coincide. ODbL share-alike: no compatible directo con `CC-BY-4.0` para bases derivadas; requiere liberación ODbL separada o exclusión. HITL/merge decide. |
+| `AR-APA-CHACO` | APA Chaco — Mapa Hidrometeorológico | Lista blanca condicional | Pendiente de solicitud | Se mantiene condicional con `include_in_exports=false`: hay acceso público directo verificado (endpoints JSON), pero falta confirmación de licencia/uso. |
+| `GL-CEMS-EMS` | Copernicus EMS — On-Demand Mapping | Lista blanca condicional | Lista blanca condicional | Coincide: se mantiene condicional con `include_in_exports=false` hasta verificar un producto público descargable; términos y restricciones de activación documentados. |
+| `GL-OSM` | OpenStreetMap / Overpass API | Lista blanca condicional; `include_in_exports=false` | Lista blanca condicional | Coincide: ODbL share-alike no es compatible directo con `CC-BY-4.0` para bases derivadas; bloqueada para exportación/fusión hasta diseño legal/base separada o exclusión. |
 
 ### Evidencia de duplicados
 

@@ -124,3 +124,14 @@ Si el objetivo es automatizar la recolección de datos o integrarlos en un proye
 - **Accesos pendientes de solicitud**: SMN SAT (feed CAP vigente/API sin JWT), CONAE SAOCOM (registro + licencia), CDSE Sentinel-1/2 (registro gratuito), NASA Earthdata (registro gratuito), Google Flood (lista de espera). No se crearon cuentas ni se enviaron formularios.
 - **Bloqueos de datos**: `HydroRIVERS v10` no puede usarse en Capa Oro/exportaciones (usar `HydroSHEDS v2` CC-BY-4.0); `DFO Flood Event Maps` sin acceso público actual y con licencia histórica NC-SA → no disponible para calibración `DP-015`; `DFO Global Flood Records` (CC0) solo aporta eventos, no manchas.
 - **No es dictamen legal externo**: dudas y contradicciones escalan a auditoría de `security-governance-auditor` y aprobación HITL antes de cambiar gates de fusión/exportación.
+
+---
+
+## 7. Consolidación de Listas (`SPIKE-08` + `SPIKE-09`)
+
+> Listas canónicas: [FUENTES_LISTA_BLANCA.md](FUENTES_LISTA_BLANCA.md) y [FUENTES_LISTA_NEGRA.md](FUENTES_LISTA_NEGRA.md). `SPIKE-09` conserva su evidencia detallada en [FUENTES_CANDIDATAS.md](FUENTES_CANDIDATAS.md). QA `APROBADO` y `security-governance-auditor` `NO BLOQUEA`; **pendiente aprobación HITL**.
+
+- **`SPIKE-08` (`KB-043`):** clasificó 25 fuentes existentes (5 activas, 12 condicionales, 6 pendientes, 2 negras) + 1 plataforma (`PLAT-GEE`).
+- **`SPIKE-09` (`KB-044`):** evaluó 31 fuentes nuevas (9 blancas: 4 activas + 5 condicionales; 20 pendientes; 2 negras) y absorbió 3 duplicados (`AR-APA-CHACO`, `GL-CEMS-EMS`, `GL-OSM`) sin crear IDs nuevos; evidencia cruda en `/tmp/opencode/spike-09/` (`evidence_http_all.json` + raw), ventana `2026-12-31T00:41:14Z–01:08:55Z`, User-Agent `PAMPI-SPIKE-09-research/0.1`.
+- **Total consolidado:** **56 fuentes clasificadas** (9 activas, 17 condicionales, 26 pendientes, 4 negras) + 1 plataforma. Solo activas y la excepción no comercial `GL-OPENMETEO-FLOOD` quedan habilitadas por defecto; el resto requiere condiciones/aprobación HITL.
+- **Sin solicitudes ni cuentas creadas:** los canales públicos de solicitud/registro quedaron documentados en las fichas; no se enviaron formularios ni se almacenaron credenciales.
